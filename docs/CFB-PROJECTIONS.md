@@ -101,16 +101,22 @@ Known limits:
 `Update CFB projections` runs daily at 13:23 UTC, on manual dispatch,
 and when its own source or forecast inputs change. It does not run in response
 to completed rankings jobs, including historical backfill. Daily requests use the existing
-`CFBD_API_KEY` repository secret. The shared `cfb-data` concurrency group
-serializes it with rankings and data collection because they update the same
-saved season files. All three workflows use `queue: max`: a newly dispatched
-archive week no longer replaces a waiting projection run. Jobs already waiting
-take precedence over the archive's next continuation; a job that is already
-running still finishes first. There is no wait for the entire archive to finish.
+`CFBD_API_KEY` repository secret. Projections, rankings, and source-data sync
+have separate concurrency groups, so a forecast fit cannot hold up current
+rankings. Each group uses `queue: max` to retain its own waiting jobs. Ranking
+jobs still serialize their shared index; historical fitting pauses during the
+overnight current-week window.
+Concurrent pushes use `scripts/cfb/push_generated.py`. Only conflicting saved
+provider feeds are resolved automatically: the newest validated observation
+wins, and normalized season data are rebuilt from the chosen feeds. Source and
+public-index conflicts stop the push rather than discarding either change.
+Published snapshots retain the identities of the inputs actually used to fit
+them. Push retries do not repeat API requests or numerical fits.
 See [GitHub's concurrency queue documentation](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency).
-Workflow-only scheduling changes do not trigger rankings; ranking model and
-policy source changes still do. Historical jobs are labeled
-`Backfill historical CFB rankings` in Actions. No secret enters static JSON.
+Changes to either workflow trigger that workflow; they do not invalidate model
+fit caches. Actions runs are labeled `Update CFB projections`,
+`Update current CFB rankings`, or `Backfill historical CFB rankings`, rather
+than using a merge commit's message. No secret enters static JSON.
 
 The daily collector checks games, roster/calendar, talent, CFBD offensive
 returning PPA, recruiting points, preseason AP votes, 247 transfer-team points,

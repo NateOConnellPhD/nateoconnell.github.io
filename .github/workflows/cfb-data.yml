@@ -18,7 +18,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: cfb-data
+  group: cfb-source-sync
   cancel-in-progress: false
   queue: max
 
@@ -31,6 +31,8 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: main
+      - name: Check concurrent publication without network calls
+        run: python3 -B scripts/cfb/test_push_generated.py
       - name: Fetch and validate the season
         env:
           CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
@@ -53,13 +55,5 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'Refresh saved CFB season data'
-          # Preserve concurrent website/editor/publications changes. Never force push.
-          # Retrying a Git push does not repeat the CFBD request.
-          for attempt in 1 2 3; do
-            git pull --no-rebase --no-edit origin main
-            if git push origin HEAD:main; then
-              exit 0
-            fi
-          done
-          echo 'Could not save after concurrent repository updates; rerun the workflow.' >&2
-          exit 1
+          # Merge newer shared feeds without repeating requests or fitting.
+          python3 -B scripts/cfb/push_generated.py

@@ -1,4 +1,5 @@
 name: Update CFB projections
+run-name: Update CFB projections
 
 on:
   schedule:
@@ -26,9 +27,9 @@ permissions:
   pages: write
 
 concurrency:
-  group: cfb-data
+  group: cfb-projections
   cancel-in-progress: false
-  # Preserve waiting projections when the archive dispatches its next week.
+  # Forecast fits never hold up merit rankings. Serialize this workflow's own writes.
   queue: max
 
 jobs:
@@ -73,6 +74,8 @@ jobs:
         run: python3 -B scripts/cfb_forecast/qb_availability.py --season "$CFB_FORECAST_SEASON"
       - name: Check starter resolution without network calls
         run: python3 -B scripts/cfb_forecast/test_qb_availability.py
+      - name: Check concurrent publication without network calls
+        run: python3 -B scripts/cfb/test_push_generated.py
       - name: Check saved inputs before installing or sampling
         id: prepare
         run: |
@@ -158,11 +161,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'Update power projections from saved games'
-          for attempt in 1 2 3; do
-            git pull --no-rebase --no-edit origin main
-            if git push origin HEAD:main; then exit 0; fi
-          done
-          exit 1
+          python3 -B scripts/cfb/push_generated.py
       - name: Rebuild public website
         if: always() && steps.commit.outcome == 'success' && steps.commit.outputs.public_changed == 'true'
         env:
