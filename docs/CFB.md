@@ -6,8 +6,10 @@
 
 The production entry point is now `.github/workflows/cfb-rankings.yml`, named
 **Update and publish CFB rankings**. Pushing changes to that workflow or
-`scripts/cfb/` starts a current-season update automatically. It also runs Sundays
-at 8:17 a.m. America/New_York, August–December, and supports **Run workflow**
+`scripts/cfb/` starts a current-season update automatically. During August–December
+it checks every half hour from Saturday 11:17 p.m. through Sunday 9:47 a.m.
+America/New_York, then checks at 1:17, 6:17 and 11:17 p.m. Sunday for delayed results
+or corrections. It also supports **Run workflow**
 with season `current` (or a specified year from 2002). January–July selects the
 previous season for manual updates. The older data-only workflow is for
 maintenance; it does not publish rankings.
@@ -30,15 +32,15 @@ See CFB-V6.md for the current model and validation limits.
 
 Every successful snapshot is immutable. The index retains earlier weeks and
 revisions, but only completed weeks appear in the public rankings and history.
-`weekly_publication.py` selects the latest completed regular-season week. Starting
-Sunday at 8 a.m. Eastern, it can publish before CFBD's early-Monday boundary when
+`weekly_publication.py` selects the latest completed regular-season week. It can
+publish before CFBD's early-Monday boundary as soon as
 both saved feeds show every in-scope game for that week as final. Unfinished FBS
 or FCS games hold the week back; explicit cancellations and no-contests do not.
-The Sunday plan carries its observed cutoff, game IDs and source hashes through
-fitting and publication. Midweek games cannot advance the current pointer.
+The completion plan carries its observed cutoff, game IDs and source hashes through
+fitting and publication. A midweek final cannot close a week with games remaining.
 
 Index rows record `week_complete` from their own saved cutoff and calendar end,
-or the checked Sunday completion evidence, never today's date. Earlier partial-week
+or the checked all-games-final evidence, never today's date. Earlier partial-week
 snapshots and prior-methodology rankings are excluded from selection, current
 rankings and trajectories. The model migration invalidates every prior-methodology
 fit and ranking. All seasons and weeks enter the refit queue.
@@ -46,6 +48,9 @@ An unchanged input/implementation identity reuses the published
 snapshot without installing packages or fitting, even if numerical caches
 have expired. A separate Actions cache can reuse posterior/LOO arrays after
 policy changes. Numerical caches are expendable; website history lives in Git.
+Historical backfills yield the shared publication queue from Saturday 10 p.m.
+through Sunday 1 p.m. Eastern. The 1:17 p.m. current update resumes the archive
+once; overnight polling does not spawn additional backfill chains.
 
 The official reference is the 12th-strongest FBS team in each posterior draw.
 The reader can also choose 2nd, 4th or 24th. These are strength benchmarks,
@@ -332,7 +337,7 @@ are explicit maintenance operations with labeled result revisions.
 
 Proposed update sequence:
 
-1. Once each Sunday morning after Saturday's games, make two bulk current-season
+1. Check overnight for the end of Saturday's games using two bulk current-season
    games requests (FBS and FCS) and retain the response and query provenance. The documented
    `/games` endpoint accepts a year with no week filter and returns a game array:
    https://api.collegefootballdata.com/api/games
@@ -360,17 +365,18 @@ Proposed update sequence:
    A correction creates an explicit revision; it must not silently rewrite what
    an earlier post displayed. Candidate and failed runs are not official ranks.
 
-The schedule uses one Sunday morning refresh with a completed-game check,
-instead of hourly/daily polling.
-With season metadata already stored, the normal in-season schedule uses two
-games requests per week (roughly eight to ten per month), plus the separately cached polls feed. If eligible data have
-not changed, keep the prior result and skip inference. No routine off-season
-polling or historical refresh is needed. An open calendar week can publish on
-Sunday only with the final-game evidence described above. Provider-late results or corrections enter the
-next scheduled update unless an explicit extra refresh is requested. The cutoff
+With season metadata already stored, each unfinished-week check uses two games
+requests. After the completed weekend is published, remaining overnight polls
+check saved inputs and make no provider requests or model runs. The three Sunday
+afternoon/evening refreshes still fetch games to catch late corrections. In the
+worst case that the week never finishes, the 25 scheduled checks make 50 games
+requests for the weekend; cached metadata and the separate polls feed are additional.
+Unchanged inputs skip inference. No routine off-season polling is scheduled.
+An open calendar week publishes only with the final-game evidence described above.
+The cutoff
 uses observed final status and kickoff time; the provider does not expose an
 exact historical finalization timestamp. Allow an owner-triggered refresh for
-those exceptions/corrections. The Sunday hour specifies its time zone. Scheduled
+those exceptions/corrections. The schedule specifies its time zone. Scheduled
 Actions can be delayed or dropped, so preserve the last valid result and its
 timestamp if no successful update is available:
 https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule

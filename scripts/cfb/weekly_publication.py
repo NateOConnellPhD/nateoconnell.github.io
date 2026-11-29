@@ -26,13 +26,26 @@ def calendar_for(season, root=DATA):
     return saved['payload']
 
 
-def sunday_open(end):
-    """Open Sunday morning, while CFBD's normal week ends early Monday."""
-    local = end.astimezone(ZoneInfo('America/New_York'))
-    sunday = (local - dt.timedelta(days=(local.weekday() + 1) % 7)).replace(
-        hour=8, minute=0, second=0, microsecond=0).astimezone(UTC)
-    # Unusual calendar boundaries keep their original end date.
-    return sunday if dt.timedelta(0) < end - sunday <= dt.timedelta(days=2) else end
+def history_allowed(now):
+    """Reserve the shared publication queue for the weekend's current results."""
+    local = now.astimezone(ZoneInfo('America/New_York'))
+    return not (8 <= local.month <= 12 and
+                ((local.weekday() == 5 and local.hour >= 22) or
+                 (local.weekday() == 6 and local.hour < 13)))
+
+
+def prepare_archive(retry_failed=False):
+    now = dt.datetime.now(UTC)
+    if history_allowed(now):
+        return prepare_history(retry_failed=retry_failed)
+    plan = {'mode': 'history', 'season': pipeline.current_season(now),
+            'key': 'current-week-priority', 'needs_fit': False, 'history_deferred': True}
+    pipeline.TASK.mkdir(parents=True, exist_ok=True)
+    pipeline.PLAN.write_bytes(encoded(plan))
+    if os.environ.get('GITHUB_OUTPUT'):
+        with open(os.environ['GITHUB_OUTPUT'], 'a') as handle:
+            handle.write(f"season={plan['season']}\nkey={plan['key']}\nneeds_fit=false\ncontinue_history=false\n")
+    print(json.dumps(plan), flush=True)
 
 
 def current_plan(season, now, root=DATA, destination=pipeline.PUBLIC):
@@ -49,7 +62,7 @@ def current_plan(season, now, root=DATA, destination=pipeline.PUBLIC):
     weeks = closed_weeks(calendar['payload'], observed)
     early = {}
     candidates = [w for w in calendar['payload'] if w['seasonType'] == 'regular' and w['week'] >= 0
-                  and sunday_open(instant(w['endDate'])) <= observed < instant(w['endDate'])]
+                  and instant(w['startDate']) <= observed < instant(w['endDate'])]
     if candidates:
         teams = read_saved(root / str(season) / 'teams.json', season, '/teams/fbs', {'year': season})
         if teams is None: raise ValueError(f'Missing saved teams for {season}')
@@ -91,19 +104,20 @@ def current_plan(season, now, root=DATA, destination=pipeline.PUBLIC):
 
 def mark_completed(index, root=DATA):
     seasons = {r['season'] for r in index['snapshots']}
-    ends = {season: {w['week']: instant(w['endDate']) for w in calendar_for(season, root)
-                     if w['seasonType'] == 'regular'} for season in seasons}
+    windows = {season: {w['week']: w for w in calendar_for(season, root)
+                        if w['seasonType'] == 'regular'} for season in seasons}
     for row in index['snapshots']:
-        end = ends[row['season']].get(row['week'])
+        window = windows[row['season']].get(row['week'])
+        end = instant(window['endDate']) if window else None
         # Compare with the snapshot's own cutoff, never today's clock. An old
         # partial-week snapshot does not become complete just by getting older.
         cutoff = instant(row['data_cutoff'])
         proof = row.get('week_completion') or {}
-        sunday_final = (end is not None and proof.get('basis') == 'all_scheduled_games_final'
-                        and proof.get('checked_at') == row['data_cutoff']
-                        and proof.get('calendar_end') == end.isoformat()
-                        and bool(proof.get('game_ids')) and sunday_open(end) <= cutoff < end)
-        row['week_complete'] = bool(end is not None and (cutoff >= end or sunday_final))
+        all_final = (end is not None and proof.get('basis') == 'all_scheduled_games_final'
+                     and proof.get('checked_at') == row['data_cutoff']
+                     and proof.get('calendar_end') == end.isoformat()
+                     and bool(proof.get('game_ids')) and instant(window['startDate']) <= cutoff < end)
+        row['week_complete'] = bool(end is not None and (cutoff >= end or all_final))
     complete = [r for r in index['snapshots'] if r['week_complete']]
     latest = max(complete, key=lambda r: (r['season'], r['week'], instant(r['data_cutoff']),
                                         instant(r['published_at'])), default=None)
@@ -115,15 +129,31 @@ def refresh_index(destination=pipeline.PUBLIC, root=DATA):
     pipeline.write_index(mark_completed(pipeline.read_index(destination), root), destination)
 
 
-def prepare(season, refresh_metadata=False):
+def completed_poll(season, now, root=DATA, destination=pipeline.PUBLIC):
+    """After this weekend publishes, overnight polls need no provider requests."""
+    if not all((root / str(season) / f'{name}.json').exists()
+               for name in ('games', 'games-fcs', 'teams', 'calendar')):
+        return None
+    active = {w['week'] for w in calendar_for(season, root) if w['seasonType'] == 'regular'
+              and instant(w['startDate']) <= now < instant(w['endDate'])}
+    if not active: return None
+    plan = current_plan(season, now, root, destination)
+    if plan.get('through_week') in active and not plan['needs_fit'] and plan.get('week_completion'):
+        return {**plan, 'poll_unchanged': True, 'requests': 0}
+    return None
+
+
+def prepare(season, refresh_metadata=False, poll=False):
     now = dt.datetime.now(UTC)
     year = pipeline.current_season(now) if season == 'current' else int(season)
     if not 2002 <= year <= now.year:
         raise ValueError('Use a season from 2002 through the current year')
-    fetched = sync(year, os.environ.get('CFBD_API_KEY', ''), refresh_metadata=refresh_metadata)
-    historical_requests = ensure_history(year, os.environ.get('CFBD_API_KEY', ''))
-    plan = current_plan(year, dt.datetime.now(UTC))
-    plan['requests'] = fetched['requests'] + historical_requests
+    plan = completed_poll(year, now) if poll and not refresh_metadata else None
+    if plan is None:
+        fetched = sync(year, os.environ.get('CFBD_API_KEY', ''), refresh_metadata=refresh_metadata)
+        historical_requests = ensure_history(year, os.environ.get('CFBD_API_KEY', ''))
+        plan = current_plan(year, dt.datetime.now(UTC))
+        plan['requests'] = fetched['requests'] + historical_requests
     pipeline.TASK.mkdir(parents=True, exist_ok=True)
     pipeline.PLAN.write_bytes(encoded(plan))
     if os.environ.get('GITHUB_OUTPUT'):
@@ -134,18 +164,22 @@ def prepare(season, refresh_metadata=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('phase', choices=('prepare', 'complete', 'failed'))
+    parser.add_argument('phase', choices=('prepare', 'complete', 'failed', 'history-gate'))
     parser.add_argument('--season', default='current')
     parser.add_argument('--refresh-metadata', action='store_true')
     parser.add_argument('--history', action='store_true')
     parser.add_argument('--retry-failed', action='store_true', help='Explicitly retry deferred archive weeks once')
+    parser.add_argument('--poll', action='store_true', help='Skip provider refresh after this weekend is published')
     args = parser.parse_args()
+    if args.phase == 'history-gate':
+        print(str(history_allowed(dt.datetime.now(UTC))).lower())
+        return
     if args.phase == 'prepare':
         try:
             if args.history:
-                prepare_history(retry_failed=args.retry_failed)
+                prepare_archive(retry_failed=args.retry_failed)
             else:
-                prepare(args.season, args.refresh_metadata)
+                prepare(args.season, args.refresh_metadata, args.poll)
         except (ValueError, KeyError, OSError) as error:
             # Preparation can fail before a plan exists. Save that failure too,
             # so the website does not suggest the stopped queue is still running.
@@ -163,6 +197,10 @@ def main():
                 pipeline.record_failure(plan['season'], historical=plan.get('mode') != 'current')
         elif plan.get('no_completed_week'):
             print('No completed week with eligible games yet; retaining the last published rankings.')
+        elif plan.get('poll_unchanged'):
+            print('This weekend is already published; no provider requests, installation, or fit needed.')
+        elif plan.get('history_deferred'):
+            print('Historical fitting pauses for current-week publication; it resumes Sunday afternoon.')
         elif plan.get('history_done'):
             print(f"Archive pass finished; {plan['failed_weeks']} weeks still need sampling review."
                   if plan.get('failed_weeks') else 'All eligible historical weeks are saved; nothing to fit.')

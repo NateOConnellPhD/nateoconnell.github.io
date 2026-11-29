@@ -28,8 +28,18 @@ on:
       - 'scripts/cfb/**'
       - 'assets/js/cfb-policy*.js'
       - 'assets/js/cfb-exact-order.js'
+      - '.github/workflows/cfb-rankings.yml'
   schedule:
-    - cron: '17 8 * 8-12 0'
+    # Check finals overnight, including late western/Hawaii games. Only changed,
+    # complete inputs start a fit; unchanged rankings reuse the published result.
+    - cron: '17,47 23 * 8-12 6'
+      timezone: 'America/New_York'
+    - cron: '17,47 0-9 * 8-12 0'
+      timezone: 'America/New_York'
+    # Resume the archive once, with later checks for delayed provider results.
+    - cron: '17 13 * 8-12 0'
+      timezone: 'America/New_York'
+    - cron: '17 18,23 * 8-12 0'
       timezone: 'America/New_York'
 
 permissions:
@@ -88,9 +98,13 @@ jobs:
           CFB_REFRESH_METADATA: ${{ inputs.refresh_metadata }}
           CFB_MODE: ${{ inputs.mode || 'current' }}
           CFB_RETRY_FAILED: ${{ inputs.retry_failed }}
+          CFB_SCHEDULE: ${{ github.event.schedule }}
         run: |
           mkdir -p "$TMPDIR"
           args=(prepare --season "$CFB_SEASON")
+          case "$CFB_SCHEDULE" in
+            '17,47 23 * 8-12 6'|'17,47 0-9 * 8-12 0') args+=(--poll) ;;
+          esac
           if [ "$CFB_MODE" = history ]; then
             args+=(--history)
             if [ "$CFB_RETRY_FAILED" = true ]; then
@@ -157,6 +171,7 @@ jobs:
             exit 0
           fi
           git diff --cached --check
+          if ! git diff --cached --quiet -- assets/data/cfb; then echo 'public_changed=true' >> "$GITHUB_OUTPUT"; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'Update current CFB rankings and saved season data'
@@ -168,7 +183,7 @@ jobs:
           done
           exit 1
       - name: Rebuild the public website
-        if: always() && steps.commit.outcome == 'success'
+        if: always() && steps.commit.outcome == 'success' && steps.commit.outputs.public_changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
@@ -184,10 +199,15 @@ jobs:
             .codex-tmp/cfb-refit/exact
           key: ${{ steps.cache.outputs.cache-primary-key }}
       - name: Continue the historical queue one checked week at a time
-        if: always() && !cancelled() && steps.commit.outcome == 'success' && ((success() && (inputs.mode != 'history' || steps.prepare.outputs.continue_history == 'true')) || (inputs.mode == 'history' && steps.complete.outputs.continue_history == 'true'))
+        if: always() && !cancelled() && steps.commit.outcome == 'success' && (github.event_name != 'schedule' || github.event.schedule == '17 13 * 8-12 0') && ((success() && (inputs.mode != 'history' || steps.prepare.outputs.continue_history == 'true')) || (inputs.mode == 'history' && steps.complete.outputs.continue_history == 'true'))
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run cfb-rankings.yml --ref main -f mode=history
+        run: |
+          if [ "$(python3 -B scripts/cfb/weekly_publication.py history-gate)" = true ]; then
+            gh workflow run cfb-rankings.yml --ref main -f mode=history
+          else
+            echo 'Current-week publication has priority; historical fitting resumes Sunday afternoon.'
+          fi
       - name: Remove this job's temporary environment and arrays
         if: always()
         run: rm -rf -- .codex-tmp/cfb-refit

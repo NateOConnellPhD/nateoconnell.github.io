@@ -1,6 +1,7 @@
 """Offline calendar, reuse and failure checks; temporary fixtures are cleaned."""
 import copy
 import datetime as dt
+import json
 import os
 from pathlib import Path
 import tempfile
@@ -28,6 +29,10 @@ class WeeklyTests(unittest.TestCase):
         def saved(path, *args):
             payload = {'calendar.json': self.calendar, 'teams.json': self.teams,
                        'games.json': self.games, 'games-fcs.json': self.fcs_games}[path.name]
+            if path.name in ('games.json', 'games-fcs.json'):
+                # Model a feed observed at this instant, not tomorrow's finals.
+                payload = [dict(g, completed=False, homePoints=None, awayPoints=None)
+                           if instant(g['startDate']) > self.observed else g for g in payload]
             return {'payload': payload, 'payload_sha256': digest(payload), 'retrieved_at': self.observed.isoformat()}
         self.saved = patch.object(weekly, 'read_saved', side_effect=saved)
         self.load = patch.object(weekly, 'load_inputs', side_effect=lambda year, **kw: {'through_week': kw['through_week']})
@@ -52,10 +57,12 @@ class WeeklyTests(unittest.TestCase):
         self.assertEqual(weekly.current_plan(2026, monday)['through_week'], 11)
         self.observed = monday
         self.assertEqual(weekly.current_plan(2026, monday)['through_week'], 12)
+        self.observed = self.now
         self.assertEqual(weekly.current_plan(2026, self.now)['through_week'], 11)
 
     def test_no_closed_week_does_not_request_a_fit(self):
-        plan = weekly.current_plan(2026, instant('2026-11-15T12:59:00Z'))
+        self.observed = instant('2026-11-14T19:59:00Z')
+        plan = weekly.current_plan(2026, self.observed)
         self.assertTrue(plan['no_completed_week'])
         self.assertFalse(plan['needs_fit'])
         self.loader.assert_not_called()
@@ -95,14 +102,59 @@ class WeeklyTests(unittest.TestCase):
         self.matcher.return_value = {'id': 'partial-12', 'week_complete': False}
         self.assertTrue(weekly.current_plan(2026, self.observed)['needs_fit'])
 
-    def test_no_sunday_promotion_on_saturday_or_before_eight_eastern(self):
-        for at in ('2026-11-21T23:00:00Z', '2026-11-22T12:59:00Z'):
+    def test_final_results_publish_on_saturday_night_or_before_eight_eastern(self):
+        for at in ('2026-11-22T04:17:00Z', '2026-11-22T08:17:00Z', '2026-11-22T12:59:00Z'):
             self.observed = instant(at)
-            self.assertEqual(weekly.current_plan(2026, self.observed)['through_week'], 11)
-        self.assertEqual(weekly.sunday_open(instant('2026-09-07T06:59:00Z')), instant('2026-09-06T12:00:00Z'))
+            plan = weekly.current_plan(2026, self.observed)
+            self.assertEqual(plan['through_week'], 12)
+            row = dict(id='final-12', season=2026, week=12, data_cutoff=plan['as_of'],
+                       published_at=plan['as_of'], week_completion=plan['week_completion'])
+            self.assertEqual(weekly.mark_completed({'snapshots': [row]})['latest'], 'final-12')
+
+    def test_overnight_poll_waits_for_late_game_then_reuses_the_published_fit(self):
+        self.observed = instant('2026-11-22T08:17:00Z')
+        self.games[-1].update(startDate='2026-11-22T04:30:00Z', completed=False)
+        self.assertEqual(weekly.current_plan(2026, self.observed)['through_week'], 11)
+        self.games[-1]['completed'] = True
+        plan = weekly.current_plan(2026, self.observed)
+        self.assertEqual(plan['through_week'], 12)
+        self.assertTrue(plan['needs_fit'])
+        self.matcher.return_value = {'id': 'final-12', 'week_complete': True,
+                                     'week_completion': plan['week_completion']}
+        self.observed = instant('2026-11-22T08:47:00Z')
+        repeated = weekly.current_plan(2026, self.observed)
+        self.assertEqual(repeated['key'], plan['key'])
+        self.assertFalse(repeated['needs_fit'], 'A newer observation alone must not start another fit')
+
+    def test_completed_poll_skips_only_the_published_active_week(self):
+        self.observed = instant('2026-11-22T08:47:00Z')
+        self.matcher.return_value = {'id': 'final-12', 'week_complete': True,
+                                     'week_completion': {'basis': 'all_scheduled_games_final'}}
+        with patch.object(Path, 'exists', return_value=True):
+            self.assertTrue(weekly.completed_poll(2026, self.observed)['poll_unchanged'])
+            self.matcher.return_value = None
+            self.assertIsNone(weekly.completed_poll(2026, self.observed), 'Unpublished or changed inputs need refresh')
+            self.games[-1]['completed'] = False
+            self.matcher.return_value = {'id': 'final-11', 'week_complete': True}
+            self.assertIsNone(weekly.completed_poll(2026, self.observed), 'Last week cannot suppress current results')
+
+    def test_completed_poll_preparation_has_no_api_requests(self):
+        now = instant('2026-11-22T09:17:00Z')
+        ready = {'mode': 'current', 'season': 2026, 'key': 'current', 'needs_fit': False,
+                 'poll_unchanged': True, 'requests': 0}
+        with patch.object(weekly.dt, 'datetime') as clock, \
+                patch.object(weekly, 'completed_poll', return_value=ready) as poll, \
+                patch.object(weekly, 'sync') as sync, patch.object(weekly, 'ensure_history') as history, \
+                patch.object(weekly.pipeline, 'TASK'), patch.object(weekly.pipeline, 'PLAN') as plan, \
+                patch.dict(os.environ, {'GITHUB_OUTPUT': ''}):
+            clock.now.return_value = now
+            weekly.prepare('2026', poll=True)
+            poll.assert_called_once_with(2026, now)
+            sync.assert_not_called(); history.assert_not_called()
+            self.assertEqual(json.loads(plan.write_bytes.call_args.args[0]), ready)
 
     def test_week_zero_is_supported_and_postseason_is_ignored(self):
-        self.calendar = [{'week': 0, 'seasonType': 'regular', 'endDate': '2026-08-31T07:59:00Z'},
+        self.calendar = [{'week': 0, 'seasonType': 'regular', 'startDate': '2026-08-24T08:00:00Z', 'endDate': '2026-08-31T07:59:00Z'},
                          {'week': 1, 'seasonType': 'postseason', 'endDate': '2026-08-31T07:59:00Z'}]
         self.assertEqual(weekly.current_plan(2026, self.now)['through_week'], 0)
 
@@ -133,6 +185,36 @@ class WeeklyTests(unittest.TestCase):
         self.assertFalse(partial['week_complete'])
 
 
+class QueuePriorityTests(unittest.TestCase):
+    def test_backfill_yields_overnight_in_eastern_time_including_dst(self):
+        for at in ('2026-11-22T03:00:00Z', '2026-11-22T17:59:00Z',
+                   '2026-09-06T02:00:00Z', '2026-09-06T16:59:00Z'):
+            self.assertFalse(weekly.history_allowed(instant(at)), at)
+        for at in ('2026-11-22T02:59:00Z', '2026-11-22T18:00:00Z',
+                   '2026-09-06T17:00:00Z', '2027-01-03T08:00:00Z'):
+            self.assertTrue(weekly.history_allowed(instant(at)), at)
+
+    def test_queued_archive_run_defers_without_fitting_or_fetching(self):
+        now = instant('2026-11-22T08:00:00Z')
+        with patch.object(weekly.dt, 'datetime') as clock, \
+                patch.object(weekly, 'prepare_history') as history, \
+                patch.object(weekly.pipeline, 'TASK'), patch.object(weekly.pipeline, 'PLAN') as plan, \
+                patch.dict(os.environ, {'GITHUB_OUTPUT': ''}):
+            clock.now.return_value = now
+            weekly.prepare_archive()
+            history.assert_not_called()
+            saved = json.loads(plan.write_bytes.call_args.args[0])
+            self.assertTrue(saved['history_deferred'])
+            self.assertFalse(saved['needs_fit'])
+
+    def test_archive_resumes_after_the_current_update_window(self):
+        now = instant('2026-11-22T18:17:00Z')
+        with patch.object(weekly.dt, 'datetime') as clock, patch.object(weekly, 'prepare_history') as history:
+            clock.now.return_value = now
+            weekly.prepare_archive(retry_failed=True)
+            history.assert_called_once_with(retry_failed=True)
+
+
 class PreparationFailureTests(unittest.TestCase):
     def test_prepare_failure_is_recorded_without_a_plan_and_can_be_committed(self):
         base = Path(os.environ.get('CFB_TEST_TMP', weekly.DATA.parents[1] / '.codex-tmp/cfb-weekly-review'))
@@ -147,7 +229,7 @@ class PreparationFailureTests(unittest.TestCase):
                     output = Path(folder) / ('history' if historical else 'current')
                     argv = ['weekly_publication.py', 'prepare', '--season', '2026'] + (['--history'] if historical else [])
                     with patch.object(weekly, 'prepare', side_effect=ValueError('unresolved tied final')), \
-                         patch.object(weekly, 'prepare_history', side_effect=ValueError('unresolved tied final')), \
+                         patch.object(weekly, 'prepare_archive', side_effect=ValueError('unresolved tied final')), \
                          patch.object(weekly.pipeline, 'read_index', return_value=index), \
                          patch.object(weekly.pipeline, 'write_index') as write, \
                          patch.object(weekly, 'refresh_index') as refresh, \
