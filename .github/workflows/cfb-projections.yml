@@ -111,6 +111,7 @@ jobs:
         if: steps.prepare.outputs.needs_update == 'true'
         run: |
           .codex-tmp/cfb-refit/venv/bin/python -B scripts/cfb_forecast/test_forecasts.py
+          python3 -B scripts/cfb_forecast/test_slates.py
           .codex-tmp/cfb-refit/venv/bin/python -B scripts/cfb_forecast/test_v7.py
           .codex-tmp/cfb-refit/venv/bin/python -B scripts/cfb_forecast/test_evaluation.py
           .codex-tmp/cfb-refit/venv/bin/python -B scripts/cfb_forecast/test_refresh.py

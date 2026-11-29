@@ -141,6 +141,15 @@ def add_details(public, arrays, inputs, prior, home_ids, expectancy):
     public['prior_coefficients']=prior.get('coefficients',{})
 
 
+def slate_metadata(public):
+    """Label the games being predicted, independently of the last training week."""
+    games = sorted(public.get('games', []), key=lambda g: (g['date'], g['id']))
+    first = games[0] if games else None
+    return {'forecast_week': first['week'] if first else None,
+            'forecast_season_type': first['season_type'] if first else None,
+            'saved_at': public['meta'].get('saved_at')}
+
+
 def write(public, draws, destination):
     """Content-addressed snapshots; the index is replaced only after both files exist."""
     import hashlib
@@ -160,10 +169,16 @@ def write(public, draws, destination):
     old = json.loads(index_path.read_text()) if index_path.exists() else {'snapshots': []}
     row = {'id': ident, 'file': name, 'season': public['meta']['season'],
            'through_date': public['meta']['through_date'], 'observed_at': public['meta']['observed_at'],
-           'week': public['meta']['week'], 'input_key': public['meta']['input_key']}
+           'week': public['meta']['week'], 'input_key': public['meta']['input_key'],
+           **slate_metadata(public)}
     row['model'] = public['meta'].get('model')
     row['historical_reconstruction'] = public['meta'].get('historical_reconstruction',False)
     history = [row] + [r for r in old['snapshots'] if r['id'] != ident]
+    # Keep immutable revisions for pregame lookbacks; the main selector shows
+    # only the newest forecast per slate. Upgrade older index labels once.
+    for saved in history:
+        if 'forecast_week' not in saved:
+            saved.update(slate_metadata(json.loads((destination / saved['file']).read_text())))
     live = [r for r in history if not r.get('historical_reconstruction')]
     latest = max(live or history, key=lambda r:(r['season'],r['week'],r['observed_at'],r['id']))['id']
     if not row['historical_reconstruction'] and row['season'] == max(r['season'] for r in live): latest = ident

@@ -1,6 +1,15 @@
 // Numerical and offline controller checks, without a browser or network.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const api=require('../../assets/js/cfb-projections.js');
+const slateRows=[
+  {id:'reconstructed',season:2026,forecast_week:13,forecast_season_type:'regular',observed_at:'2026-12-10T13:00:00Z',historical_reconstruction:true},
+  {id:'friday',season:2026,forecast_week:13,forecast_season_type:'regular',observed_at:'2026-11-27T13:00:00Z'},
+  {id:'thursday',season:2026,forecast_week:13,forecast_season_type:'regular',observed_at:'2026-11-26T13:00:00Z'},
+  {id:'older',season:2026,forecast_week:12,forecast_season_type:'regular',observed_at:'2026-11-21T13:00:00Z'},
+  {id:'postseason',season:2025,forecast_week:1,forecast_season_type:'postseason',observed_at:'2026-01-01T13:00:00Z'},
+  {id:'regular',season:2025,forecast_week:1,forecast_season_type:'regular',observed_at:'2025-08-28T13:00:00Z'}];
+assert.deepEqual(api.weeklySnapshots({latest:'friday',snapshots:slateRows}).map(r=>r.id),['friday','older','postseason','regular']);
+assert.equal(api.weeklySnapshots({latest:'legacy',snapshots:[{id:'legacy',season:2026,week:12,observed_at:'2026-11-21T13:00:00Z'}]})[0].forecast_week,13);
 const dir=path.resolve(__dirname,'../../assets/data/cfb/projections');
 const index=JSON.parse(fs.readFileSync(path.join(dir,'index.json'))),row=index.snapshots.find(r=>r.id===index.latest);
 const data=JSON.parse(fs.readFileSync(path.join(dir,row.file))),draws=api.validateDraws(JSON.parse(fs.readFileSync(path.join(dir,data.draws_file))));
@@ -75,6 +84,7 @@ async function controller(hash='',overrides={}) {
   const p=await controller();assert.equal(p.requests.length,0,'Merit view must not download projections');
   p.buttons[1].handlers.click();await p.settle();assert.equal(p.main.hidden,true);assert.equal(p.root.hidden,false);
   assert.equal(p.get('status').textContent,'');assert.equal(p.get('content').hidden,false);
+  assert.deepEqual(p.get('snapshot').children.map(n=>n.attrs.value),api.weeklySnapshots(index).map(r=>r.id));
   assert.equal(p.get('matchup-result').hidden,false);assert.match(p.get('line').textContent,/by .* points|Evenly matched/);
   assert.equal(p.get('coverage').value,'80');assert.match(p.get('range').textContent,/ to /);
   assert.match(p.get('range-label').textContent,/80%/);

@@ -87,8 +87,11 @@ def load(season, root=DATA, prior_directory=PRIORS, forecast_week=None):
     expectancy = [by_id[g['id']].get('homePostgameWinProbability')
                   if g['home_fbs'] or g['away_fbs'] else None for g in inputs['games']]
     through = max((g['week'] for g in inputs['games']), default=0)
-    upcoming = [g for g in upcoming if g['season_type'] != 'regular' or g['week'] > through]
-    inputs['forecast_week'] = forecast_week or through + 1
+    # A Thursday final advances the training week, not the whole slate. The
+    # per-game final/kickoff checks above decide which games remain upcoming.
+    # QBTerm uses this as an exclusive training cutoff, including the Thursday
+    # result. Public slate labels instead come from the remaining games.
+    inputs['forecast_week'] = forecast_week if forecast_week is not None else through + 1
     inputs['last_training_week'] = through
     if inputs['games']:
         last_start = max(instant(g['start_date']) for g in inputs['games'])

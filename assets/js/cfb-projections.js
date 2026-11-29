@@ -6,6 +6,24 @@
 })(typeof window === 'undefined' ? globalThis : window, function () {
   'use strict';
   const schema = 'cfb-projections-v1';
+  function weeklySnapshots(index) {
+    const weeks=new Map();
+    // The publisher puts newest revisions first. Prefer live forecasts over
+    // later reconstructions, while retaining every revision for Lookback.
+    const rows=[...index.snapshots].sort((a,b)=>
+      Number(!!a.historical_reconstruction)-Number(!!b.historical_reconstruction)||
+      Number(b.id===index.latest)-Number(a.id===index.latest)||
+      Date.parse(b.saved_at||b.observed_at)-Date.parse(a.saved_at||a.observed_at));
+    for(const row of rows) {
+      const week=Object.hasOwn(row,'forecast_week')?row.forecast_week:row.week+1;
+      const kind=row.forecast_season_type||(week==null?'finished':'regular');
+      const key=`${row.season}:${kind}:${week}`;
+      if(!weeks.has(key))weeks.set(key,{...row,forecast_week:week,forecast_season_type:kind});
+    }
+    return [...weeks.values()].sort((a,b)=>b.season-a.season||
+      Number(b.forecast_season_type!=='regular')-Number(a.forecast_season_type!=='regular')||
+      (b.forecast_week??0)-(a.forecast_week??0));
+  }
   function cleanQBName(value) {
     if(typeof value!=='string')return null;
     const name=value.trim().replace(/\s+/g,' ');
@@ -499,7 +517,7 @@
         const horizons=[...new Set([1,2,3,4,6,8,12,...data.games.map(g=>g.ahead||1)])].sort((a,b)=>a-b);
         el('horizon').replaceChildren(...horizons.map(w=>node('option',w===1?'Next week':`${w} weeks ahead`,{value:String(w)})));
         el('horizon').value='1';
-        el('asof').textContent=`${m.season} season · fit includes results through ${date(m.through_date)} (week ${m.week}) · ${m.games_used.toLocaleString()} games · ${m.draws.toLocaleString()} posterior draws.`;
+        el('asof').textContent=`${m.season} season · using ${m.games_used.toLocaleString()} completed games observed by ${date(m.observed_at)} · ${m.draws.toLocaleString()} posterior draws.`;
         el('snapshot-note').textContent=(m.model?'':index.snapshots.some(r=>r.model)?'Archived forecast from an earlier model. ':'Archived earlier-model forecast. The updated forecasting model will appear after its first passing fit. ')+(!data.quarterbacks?'This saved forecast predates quarterback adjustments. ':'')+`Schedule observed ${date(m.observed_at)}. This is a saved forecast, not a live score feed. Games and estimates do not change while you browse.`;
         el('prior-caveat').textContent=m.prior_caveat||'';
         const teams=[...data.teams].sort((a,b)=>a.division.localeCompare(b.division)||a.name.localeCompare(b.name));
@@ -524,7 +542,7 @@
       if(initializing)return initializing;
       initializing=(async()=>{try{
         index=await read('index.json');if(index.schema!==schema||!index.snapshots?.length)throw new Error('No saved projections yet.');
-        el('snapshot').replaceChildren(...index.snapshots.map(r=>node('option',`${r.season} · week ${r.week} · ${date(r.through_date)}${r.id===index.latest?' · latest':''}`,{value:r.id})));
+        el('snapshot').replaceChildren(...weeklySnapshots(index).map(r=>node('option',`${r.season} · ${r.forecast_week==null?'No upcoming games':r.forecast_season_type==='postseason'?`Postseason week ${r.forecast_week}`:`Week ${r.forecast_week}`} · ${date(r.saved_at||r.observed_at)}${r.id===index.latest?' · latest':''}`,{value:r.id})));
         // Names refresh independently of numerical snapshots, including archived ones.
         // Only display labels use this catalog; starter selections/statuses stay saved.
         try{qbStatus=await read('qb-status.json');}catch(_){qbStatus=null;} // Older deployments may omit it.
@@ -545,5 +563,5 @@
     for(const key of ['conference','limit','power-search'])el(key).addEventListener(key==='power-search'?'input':'change',renderRatings);
     activate(location.hash==='#projections'?'projections':'merit');
   }
-  return {tcdf,matchup,validateDraws,scoreOutcomes,strengthPositions,orderGames,quarterbackName,mount};
+  return {tcdf,matchup,validateDraws,scoreOutcomes,strengthPositions,orderGames,quarterbackName,weeklySnapshots,mount};
 });
