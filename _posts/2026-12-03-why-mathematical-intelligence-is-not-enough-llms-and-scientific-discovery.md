@@ -84,9 +84,9 @@ And it's in this latter process that I haven't seen anything close to the same r
 
 I've used LLMs regularly for years, and I've seen firsthand how dramatically they've improved at programming, mathematical derivations, and strict logical reasoning. The models I use today are far more capable than those I was using even a year ago.
 
-My experience using them for statistical methodology and theory development, however, has been somewhat different.
+My experience using them in my work -- to do analysis, reason through analysis plans, conduct statistical methodology research and theory development -- has been quite different.
 
-Just last week, I was working through a theoretical problem and trying to establish the consistency of a statistical estimator. I had an LLM helping me explore possible approaches to the proof.
+Just last week, I was working through a theoretical problem and trying to establish consistency of a statistical estimator. I had an LLM helping me explore possible approaches to the proof.
 
 It eventually told me it had proved consistency. Except it hadn't.
 
