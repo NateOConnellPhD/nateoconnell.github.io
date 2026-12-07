@@ -1,7 +1,7 @@
 {
   "source": "OpenAlex",
   "author_url": "https://openalex.org/A5014494071",
-  "updated": "2026-11-30",
+  "updated": "2026-12-07",
   "items": [
     {
       "id": "https://openalex.org/W7226013071",
@@ -19,7 +19,7 @@
       "title": "A Theory of Cross-Validation Variance",
       "date": "2026-11-10",
       "year": 2026,
-      "citations": 0,
+      "citations": 1,
       "url": "https://doi.org/10.48550/arxiv.2611.14463",
       "type": "preprint",
       "authors": "Nathaniel Sean O'Connell, Jaime Lynn Speiser",
@@ -55,7 +55,7 @@
       "citations": 0,
       "url": "https://doi.org/10.1001/jamanetworkopen.2026.29862",
       "type": "article",
-      "authors": "Nancy E. Avis, Nathaniel Sean O'Connell, Shannon L. Mihalko, Jennifer H. Jordan, Amy C. Ladd, Glenn Jay Lesser, Kristine C. Olson, Kathryn E. Weaver, Emily Van Meter Dressler, Pamela J. Grizzard, Beverly J. Levine, Tonya L. Moore, Bonnie Ky, Mary Helen Hackney, Peter H. Brubaker, Kerryn W. Reding, Alexander R. Lucas, Moriah P. Bellissimo, Frederick Gerard Moeller, Dalane W. Kitzman, Craig A. Hamilton, Heidi D. Klepin, Joseph Yeboah, William Ofori Ntim, Vlad Gabriel Zaha, Ralph D’Agostino, William Gregory Hundley",
+      "authors": "Nancy E. Avis, Nathaniel Sean O'Connell, Shannon L. Mihalko, Jennifer H. Jordan, Amy C. Ladd, Glenn Jay Lesser, Kristine C. Olson, Kathryn E. Weaver, Emily Van Meter Dressler, Pamela J. Grizzard, Beverly J. Levine, Tonya L. Moore, Bonnie Ky, Mary Helen Hackney, Peter H. Brubaker, Kerryn W. Reding, Alexander R. Lucas, Moriah P. Bellissimo, Frederick Gerard Moeller, Dalane W. Kitzman, Craig A. Hamilton, Heidi D. Klepin, Joseph Yeboah, William Ofori Ntim, Vlad Gabriel Zaha, Ralph D’Agostino Jr, William Gregory Hundley",
       "venue": "JAMA Network Open"
     },
     {
@@ -77,7 +77,7 @@
       "citations": 0,
       "url": "https://doi.org/10.1177/15598276261463497",
       "type": "article",
-      "authors": "Johnny Nguyen, Kerryn W. Reding, Ralph B. D’Agostino, Nathaniel Sean O'Connell, Amy C. Ladd, Warren Szewczyk, Alexander R. Lucas, Giselle C. Meléndez, Shannon L. Mihalko, Lynne I. Wagner, Bonnie Ky, Kathryn E. Weaver, Glenn Jay Lesser, William Gregory Hundley, UPBEAT Study Team",
+      "authors": "Johnny Nguyen, Kerryn W. Reding, Ralph B. D’Agostino Jr, Nathaniel Sean O'Connell, Amy C. Ladd, Warren Szewczyk, Alexander R. Lucas, Giselle C. Meléndez, Shannon L. Mihalko, Lynne I. Wagner, Bonnie Ky, Kathryn E. Weaver, Glenn Jay Lesser, William Gregory Hundley, UPBEAT Study Team",
       "venue": "American Journal of Lifestyle Medicine"
     },
     {
@@ -143,7 +143,7 @@
       "citations": 0,
       "url": "https://doi.org/10.1158/1557-3265.sabcs25-ps1-05-24",
       "type": "conference-abstract",
-      "authors": "A. Broderick, Sarah Hatcher, R. B. D'Agostino, Nathaniel Sean O'Connell, Rani Bansal, CK Anders, Stephen A. Telloni, Kelly W. Westbrook, A. Natarajan, Neha Jadeja Pagidipati, David C. Wendell, Emily Hughes Douglas, Katherine Cox Ansley, C. J. Park, K. M. Richardson, Sherona R. Sirkisoon, Mary Helen Hackney, Hetal Ravikumar Vachhani, Masey Ross, Lorraine N. Vélez-Torres, Jennifer H. Jordan, A. Thomas",
+      "authors": "A. Broderick, Sarah Hatcher, R B Dagostino, Nathaniel Sean O'Connell, Rani Bansal, CK Anders, Stephen A. Telloni, Kelly W. Westbrook, A. Natarajan, Neha Jadeja Pagidipati, David C. Wendell, Emily Hughes Douglas, Katherine Cox Ansley, C. J. Park, K. M. Richardson, Sherona R. Sirkisoon, Mary Helen Hackney, Hetal Ravikumar Vachhani, Masey Ross, Lorraine N. Vélez-Torres, Jennifer H. Jordan, A. Thomas",
       "venue": "Clinical Cancer Research"
     },
     {
@@ -176,19 +176,8 @@
       "citations": 3,
       "url": "https://doi.org/10.1007/s11136-026-04175-2",
       "type": "article",
-      "authors": "Jacob Rodrigues, Nathaniel Sean O'Connell, Arnethea L. Sutton, Kathryn J. Ruddy, Kathryn E. Weaver, Glenn Jay Lesser, Bonnie Ky, Ralph B. D’Agostino, William Gregory Hundley, Moriah P. Bellissimo",
+      "authors": "Jacob Rodrigues, Nathaniel Sean O'Connell, Arnethea L. Sutton, Kathryn J. Ruddy, Kathryn E. Weaver, Glenn Jay Lesser, Bonnie Ky, Ralph B. D’Agostino Jr., William Gregory Hundley, Moriah P. Bellissimo",
       "venue": "Quality of Life Research"
-    },
-    {
-      "id": "https://openalex.org/W7128733293",
-      "title": "Association of stress-sensitive mid-insula activity with alcohol drinking and negative affect-like behavior during abstinence in mice",
-      "date": "2026-02-12",
-      "year": 2026,
-      "citations": 0,
-      "url": "https://doi.org/10.1016/j.neuropharm.2026.110859",
-      "type": "article",
-      "authors": "Benjamin M. Williams, Jincy R. Little, Nathaniel Sean O'Connell, Samuel W. Centanni",
-      "venue": "Neuropharmacology"
     },
     {
       "id": "https://openalex.org/W4415789667",
@@ -217,7 +206,7 @@
       "title": "Overall side‐effect bother consistently associated with early treatment discontinuation due to adverse events in four clinical trials with various cancer types and treatments",
       "date": "2025-10-15",
       "year": 2025,
-      "citations": 5,
+      "citations": 6,
       "url": "https://doi.org/10.1002/cncr.70084",
       "type": "article",
       "authors": "John Devin Peipert, Shaili Ganatra, Fengmin Zhao, Ju‐Whei Lee, Jessica K. Roydhouse, Edward H. Ip, Nathaniel Sean O'Connell, Ruth C. Carlos, Noah Graham, Mary Lou Smith, Ilana F. Gareen, Ahmad A. Tarhini, Tait D. Shanafelt, Vered Stearns, Pamela J. Raper, David F Cella, Robert J. Gray, Lynne I. Wagner",
@@ -338,7 +327,7 @@
       "title": "A comparison of random forest variable selection methods for regression modeling of continuous outcomes",
       "date": "2025-03-01",
       "year": 2025,
-      "citations": 38,
+      "citations": 39,
       "url": "https://doi.org/10.1093/bib/bbaf096",
       "type": "article",
       "authors": "Nathaniel Sean O'Connell, Byron C. Jaeger, Garrett Scott Bullock, Jaime Lynn Speiser",
@@ -393,7 +382,7 @@
       "title": "Job-Related Factors Associated with Burnout and Work Engagement in Emergency Nurses: Evidence to Inform Systems-Focused Interventions",
       "date": "2024-11-10",
       "year": 2024,
-      "citations": 39,
+      "citations": 40,
       "url": "https://doi.org/10.1016/j.jen.2024.10.007",
       "type": "article",
       "authors": "Lindsay Thompson Munn, Nathaniel Sean O'Connell, Carolyn Huffman, Stephanie McDonald, Michael A. Gibbs, Chadwick D. Miller, Suzanne C. Danhauer, Michelle Reed, Leslie Mason, Kristie L. Foley, Jason P. Stopyra, Sabina B. Gesell",
@@ -404,7 +393,7 @@
       "title": "Risk of Obesity and Unhealthy Central Adiposity in Adolescents Born Preterm With Very Low Birthweight Compared to Term-Born Peers",
       "date": "2024-10-01",
       "year": 2024,
-      "citations": 1,
+      "citations": 2,
       "url": "https://doi.org/10.1089/chi.2023.0115",
       "type": "article",
       "authors": "Ellen Corina Jacoba Brouwer, Whitney N. Floyd, Elizabeth T. Jensen, Nathaniel Sean O'Connell, Hossam A. Shaltout, Lisa K. Washburn, Andrew Michael South",
@@ -429,7 +418,7 @@
       "citations": 1,
       "url": "https://doi.org/10.1186/s40959-024-00233-1",
       "type": "article",
-      "authors": "Leila Mabudian, Kerry Reding, Ralph B. D’Agostino, Emily M. Heiston, Moriah P. Bellissimo, Kristine C. Olson, William Ofori Ntim, Heidi D. Klepin, Emily Van Meter Dressler, Tonya L. Moore, Jennifer H. Jordan, Nathaniel Sean O'Connell, Amy C. Ladd, Kathryn E. Weaver, Bonnie Ky, Lynne I. Wagner, Mary Helen Hackney, Glenn Jay Lesser, William Gregory Hundley, The UPBEAT Study Team",
+      "authors": "Leila Mabudian, Kerry Reding, Ralph B. D’Agostino Jr, Emily M. Heiston, Moriah P. Bellissimo, Kristine C. Olson, William Ofori Ntim, Heidi D. Klepin, Emily Van Meter Dressler, Tonya L. Moore, Jennifer H. Jordan, Nathaniel Sean O'Connell, Amy C. Ladd, Kathryn E. Weaver, Bonnie Ky, Lynne I. Wagner, Mary Helen Hackney, Glenn Jay Lesser, William Gregory Hundley, The UPBEAT Study Team",
       "venue": "Cardio-Oncology"
     },
     {
@@ -440,7 +429,7 @@
       "citations": 2,
       "url": "https://doi.org/10.1016/j.jaccao.2024.05.003",
       "type": "article",
-      "authors": "Kerryn W. Reding, Warren Szewczyk, Ralph B. D’Agostino, Nathaniel Sean O'Connell, Alexi L. Vasbinder, Moriah P. Bellissimo, Alexander R. Lucas, Vanessa B. Sheppard, Arnethea L. Sutton, Bonnie Ky, Glenn Jay Lesser, William Gregory Hundley",
+      "authors": "Kerryn W. Reding, Warren Szewczyk, Ralph B. D’Agostino Jr., Nathaniel Sean O'Connell, Alexi L. Vasbinder, Moriah P. Bellissimo, Alexander R. Lucas, Vanessa B. Sheppard, Arnethea L. Sutton, Bonnie Ky, Glenn Jay Lesser, William Gregory Hundley",
       "venue": "JACC CardioOncology"
     },
     {
@@ -484,7 +473,7 @@
       "citations": 7,
       "url": "https://doi.org/10.1161/hypertensionaha.123.21817",
       "type": "article",
-      "authors": "Riya Garg, Ralph B. D’Agostino, Nathaniel Sean O'Connell, Glenn Jay Lesser, Fadi N. Salloum, Anika L Hines, Giselle C. Meléndez, Jennifer H. Jordan, Bonnie Ky, Lynne I. Wagner, Arnethea L. Sutton, Wendy J. Bottinor, Kristine C. Olson, Amy C. Ladd, William Gregory Hundley, the UPBEAT Study Team",
+      "authors": "Riya Garg, Ralph B. D’Agostino Jr, Nathaniel Sean O'Connell, Glenn Jay Lesser, Fadi N. Salloum, Anika L Hines, Giselle C. Meléndez, Jennifer H. Jordan, Bonnie Ky, Lynne I. Wagner, Arnethea L. Sutton, Wendy J. Bottinor, Kristine C. Olson, Amy C. Ladd, William Gregory Hundley, the UPBEAT Study Team",
       "venue": "Hypertension"
     },
     {
@@ -506,7 +495,7 @@
       "citations": 0,
       "url": "https://doi.org/10.1016/s0735-1097(24)04662-x",
       "type": "article",
-      "authors": "Eva Trakhtman, Leila Mabudian, Ralph Dagostino, Nathaniel Sean O'Connell, Kristine C. Olson, William Ofori Ntim, Glenn Jay Lesser, Kathryn E. Weaver, Bonnie Ky, Vlad Gabriel Zaha, W. Gregory Hundley, Emily M. Heiston",
+      "authors": "Eva Trakhtman, Leila Mabudian, Ralph Dagostino JR, Nathaniel Sean O'Connell, Kristine C. Olson, William Ofori Ntim, Glenn Jay Lesser, Kathryn E. Weaver, Bonnie Ky, Vlad Gabriel Zaha, W. Gregory Hundley, Emily M. Heiston",
       "venue": "Journal of the American College of Cardiology"
     },
     {
@@ -558,10 +547,10 @@
       "title": "Cardiovascular impact of near complete estrogen deprivation in premenopausal women with breast cancer: The CROWN study",
       "date": "2023-10-26",
       "year": 2023,
-      "citations": 5,
+      "citations": 6,
       "url": "https://doi.org/10.1016/j.ahj.2023.10.007",
       "type": "article",
-      "authors": "Alexandra Thomas, Nathaniel Sean O'Connell, Emily Hughes Douglas, Sarah Hatcher, Carolyn Jean Park, Susan Faye Dent, Katherine Cox Ansley, Igor Klem, Rani Bansal, Kelly E. Westbrook, William Gregory Hundley, Wendy J. Bottinor, Mary Helen Hackney, Karl M. Richardson, Sherona R. Sirkisoon, Ralph B. D'Agostino, Jennifer H. Jordan",
+      "authors": "Alexandra Thomas, Nathaniel Sean O'Connell, Emily Hughes Douglas, Sarah Hatcher, Carolyn Jean Park, Susan Faye Dent, Katherine Cox Ansley, Igor Klem, Rani Bansal, Kelly E. Westbrook, William Gregory Hundley, Wendy J. Bottinor, Mary Helen Hackney, Karl M. Richardson, Sherona R. Sirkisoon, Ralph B. D'Agostino Jr., Jennifer H. Jordan",
       "venue": "American Heart Journal"
     },
     {
@@ -569,7 +558,7 @@
       "title": "Importance of Low- and Moderate-Grade Adverse Events in Patients' Treatment Experience and Treatment Discontinuation: An Analysis of the E1912 Trial",
       "date": "2023-10-06",
       "year": 2023,
-      "citations": 58,
+      "citations": 59,
       "url": "https://doi.org/10.1200/jco.23.00377",
       "type": "article",
       "authors": "Nathaniel Sean O'Connell, Fengmin Zhao, Ju‐Whei Lee, Edward H. Ip, John Devin Peipert, Noah Graham, Mary Lou Smith, Ilana F. Gareen, Ruth C. Carlos, Samilia Obeng‐Gyasi, Joseph A. Sparano, Tait D. Shanafelt, Mary Laudon Thomas, David F Cella, Lynne I. Wagner, Robert J. Gray",
@@ -605,7 +594,7 @@
       "citations": 0,
       "url": "https://doi.org/10.1016/j.jaccao.2023.04.002",
       "type": "article",
-      "authors": "Alexander R. Lucas, Ralph D’Agostino, Jennifer H. Jordan, Kerryn W. Reding, Nathaniel Sean O'Connell, Giselle C. Meléndez, Fadi N. Salloum, Kathryn E. Weaver, Glenn Jay Lesser, William Gregory Hundley",
+      "authors": "Alexander R. Lucas, Ralph D’Agostino Jr., Jennifer H. Jordan, Kerryn W. Reding, Nathaniel Sean O'Connell, Giselle C. Meléndez, Fadi N. Salloum, Kathryn E. Weaver, Glenn Jay Lesser, William Gregory Hundley",
       "venue": "JACC CardioOncology"
     },
     {
@@ -660,7 +649,7 @@
       "citations": 0,
       "url": "https://doi.org/10.1016/j.jaccao.2022.11.018",
       "type": "article",
-      "authors": "Suhas Suddala, Nathaniel Sean O'Connell, Ralph D’Agostino, Amy C. Ladd, Alexander R. Lucas, Jennifer H. Jordan, Fadi N. Salloum, Bonnie Ky, Mary Helen Hackney, William Gregory Hundley",
+      "authors": "Suhas Suddala, Nathaniel Sean O'Connell, Ralph D’Agostino Jr, Amy C. Ladd, Alexander R. Lucas, Jennifer H. Jordan, Fadi N. Salloum, Bonnie Ky, Mary Helen Hackney, William Gregory Hundley",
       "venue": "JACC CardioOncology"
     },
     {
@@ -682,7 +671,7 @@
       "citations": 0,
       "url": "https://doi.org/10.1016/s0735-1097(23)02572-x",
       "type": "conference-abstract",
-      "authors": "Moriah P. Bellissimo, Kerryn W. Reding, Susan Workman, Leila Mabudian, Nathaniel Sean O'Connell, Emily M. Heiston, Amy C. Ladd, Ralph Dagostino, Kathryn E. Weaver, Glenn Jay Lesser, Bernard F. Fuemmeler, W. Gregory Hundley",
+      "authors": "Moriah P. Bellissimo, Kerryn W. Reding, Susan Workman, Leila Mabudian, Nathaniel Sean O'Connell, Emily M. Heiston, Amy C. Ladd, Ralph Dagostino JR, Kathryn E. Weaver, Glenn Jay Lesser, Bernard F. Fuemmeler, W. Gregory Hundley",
       "venue": "Journal of the American College of Cardiology"
     },
     {
@@ -701,7 +690,7 @@
       "title": "Mechanisms of mindfulness in patients with migraine: Results of a qualitative study",
       "date": "2023-02-28",
       "year": 2023,
-      "citations": 39,
+      "citations": 40,
       "url": "https://doi.org/10.1111/head.14481",
       "type": "article",
       "authors": "Paige M. Estave, Caitlyn Margol, Summerlyn Beeghly, R Stuart Anderson, Mariam Shakir, Alexandra M Coffield, Julia Byrnes, Nathaniel Sean O'Connell, Elizabeth K. Seng, Paula M. Gardiner, Rebecca Erwin Wells",
@@ -715,7 +704,7 @@
       "citations": 5,
       "url": "https://doi.org/10.1016/j.jaccao.2023.01.006",
       "type": "article",
-      "authors": "Moriah P. Bellissimo, Kerryn W. Reding, Nathaniel Sean O'Connell, Ralph B. D’Agostino, Leila Mabudian, Emily M. Heiston, Amy C. Ladd, Kathryn E. Weaver, Glenn Jay Lesser, Bernard F. Fuemmeler, Fadi N. Salloum, William Gregory Hundley",
+      "authors": "Moriah P. Bellissimo, Kerryn W. Reding, Nathaniel Sean O'Connell, Ralph B. D’Agostino Jr., Leila Mabudian, Emily M. Heiston, Amy C. Ladd, Kathryn E. Weaver, Glenn Jay Lesser, Bernard F. Fuemmeler, Fadi N. Salloum, William Gregory Hundley",
       "venue": "JACC CardioOncology"
     },
     {
@@ -789,7 +778,7 @@
       "title": "Statins and Left Ventricular Ejection Fraction Following Doxorubicin Treatment",
       "date": "2022-08-18",
       "year": 2022,
-      "citations": 156,
+      "citations": 161,
       "url": "https://doi.org/10.1056/evidoa2200097",
       "type": "article",
       "authors": "William Gregory Hundley, Ralph D’Agostino, Teresa Crotts, Karen Craver, Mary Helen Hackney, Jennifer H. Jordan, Bonnie Ky, Lynne I. Wagner, David M. Herrington, Joseph Yeboah, Kerryn W. Reding, Amy C. Ladd, Stephen R. Rapp, Sandra A. Russo, Nathaniel Sean O'Connell, Kathryn E. Weaver, Emily Van Meter Dressler, Yaorong Ge, Susan Anitra Melin, Vinay K. Gudena, Glenn Jay Lesser",
@@ -800,7 +789,7 @@
       "title": "Electrocardiographic findings associated with early clinical deterioration in acute pulmonary embolism",
       "date": "2022-07-20",
       "year": 2022,
-      "citations": 26,
+      "citations": 27,
       "url": "https://doi.org/10.1111/acem.14554",
       "type": "article",
       "authors": "Anthony J. Weekes, Jaron D. Raper, Alyssa M. Thomas, Kathryn Lupez, Carly A. Cox, Dasia E. Esener, Jeremy S. Boyd, Jason T. Nomura, Jillian Davison, Patrick M. Ockerse, Stephen J. Leech, Eric R. Abrams, Christopher Kelly, Nathaniel Sean O'Connell",
@@ -910,7 +899,7 @@
       "title": "Patient Characteristics Associated With Missed Appointments in Pediatric Subspecialty Clinics",
       "date": "2022-03-17",
       "year": 2022,
-      "citations": 18,
+      "citations": 19,
       "url": "https://doi.org/10.1097/jhq.0000000000000341",
       "type": "article",
       "authors": "Michael K. Jones, Nathaniel Sean O'Connell, Joseph A. Skelton, Elizabeth Eby Halvorson",
@@ -924,7 +913,7 @@
       "citations": 1,
       "url": "https://doi.org/10.1016/s0735-1097(22)02874-1",
       "type": "conference-abstract",
-      "authors": "Suhas Suddala, Nathaniel Sean O'Connell, Ralph B. D'Agostino, Jennifer H. Jordan, Giselle C. Meléndez, Mary Helen Hackney, Amy C. Ladd, Daniel Miller, Glenn Jay Lesser, Kathryn E. Weaver, Alexander R. Lucas, Alexandra Thomas, W. Gregory Hundley",
+      "authors": "Suhas Suddala, Nathaniel Sean O'Connell, Ralph B. D'Agostino Jr., Jennifer H. Jordan, Giselle C. Meléndez, Mary Helen Hackney, Amy C. Ladd, Daniel Miller, Glenn Jay Lesser, Kathryn E. Weaver, Alexander R. Lucas, Alexandra Thomas, W. Gregory Hundley",
       "venue": "Journal of the American College of Cardiology"
     },
     {
@@ -965,7 +954,7 @@
       "title": "Packaged Foods Labeled as Organic Have a More Healthful Profile Than Their Conventional Counterparts, According to Analysis of Products Sold in the U.S. in 2019–2020",
       "date": "2021-08-29",
       "year": 2021,
-      "citations": 11,
+      "citations": 10,
       "url": "https://doi.org/10.3390/nu13093020",
       "type": "article",
       "authors": "Aurora Dawn Meadows, Sydney A. Swanson, Thomas M. Galligan, Olga V. Naidenko, Nathaniel Sean O'Connell, Sean Perrone‐Gray, Nneka S. Leiba",
@@ -979,7 +968,7 @@
       "citations": 5,
       "url": "https://doi.org/10.1051/fopen/2021003",
       "type": "article",
-      "authors": "A. William Blackstock, Al B. Benson, Masatoshi Kudo, Hugo Jimenez, Preeya F. Achari, Callum T. McGrath, Volker Kirchner, Lynne I. Wagner, Nathaniel Sean O'Connell, Kathy Walker, Valerie K. Pasche, Ralph D’Agostino, Alexandre Barbault, Boris Pasche",
+      "authors": "A. William Blackstock, Al B. Benson, Masatoshi Kudo, Hugo Jimenez, Preeya F. Achari, Callum T. McGrath, Volker Kirchner, Lynne I. Wagner, Nathaniel Sean O'Connell, Kathy Walker, Valerie K. Pasche, Ralph D’Agostino Jr., Alexandre Barbault, Boris Pasche",
       "venue": "4open"
     },
     {
@@ -987,7 +976,7 @@
       "title": "Learning the full impact of migraine through patient voices: A qualitative study",
       "date": "2021-06-03",
       "year": 2021,
-      "citations": 108,
+      "citations": 110,
       "url": "https://doi.org/10.1111/head.14151",
       "type": "article",
       "authors": "Paige M. Estave, Summerlyn Beeghly, R Stuart Anderson, Caitlyn Margol, Mariam Shakir, Geena George, Anissa Berger, Nathaniel Sean O'Connell, Rebecca C. Burch, Niina Mari Haas, Scott W. Powers, Elizabeth K. Seng, Dawn C. Buse, Richard B. Lipton, Rebecca Erwin Wells",
@@ -1042,7 +1031,7 @@
       "title": "Online Mindfulness May Target Psychological Distress and Mental Health during COVID-19",
       "date": "2021-01-01",
       "year": 2021,
-      "citations": 65,
+      "citations": 64,
       "url": "https://doi.org/10.1177/21649561211002461",
       "type": "article",
       "authors": "Suzan R. Farris, Licia Grazzi, M. Holley, Anna Dorsett, Kelly Xing, Charles R. Pierce, Paige M. Estave, Nathaniel Sean O'Connell, Rebecca Erwin Wells",
@@ -1075,7 +1064,7 @@
       "title": "Effectiveness of Mindfulness Meditation vs Headache Education for Adults With Migraine: A Randomized Clinical Trial",
       "date": "2020-12-14",
       "year": 2020,
-      "citations": 215,
+      "citations": 217,
       "url": "https://doi.org/10.1001/jamainternmed.2020.7090",
       "type": "article",
       "authors": "Rebecca Erwin Wells, Nathaniel Sean O'Connell, Charles R. Pierce, Paige M. Estave, Donald B. Penzien, Elizabeth Loder, Fadel Z. Zeidan, Timothy T. Houle",
@@ -1152,7 +1141,7 @@
       "title": "Patient preferences for direct-to-consumer telemedicine services: a nationwide survey",
       "date": "2017-11-28",
       "year": 2017,
-      "citations": 142,
+      "citations": 141,
       "url": "https://doi.org/10.1186/s12913-017-2744-8",
       "type": "article",
       "authors": "Brandon M. Welch, Jillian Harvey, Nathaniel Sean O'Connell, James T. McElligott",
@@ -1185,7 +1174,7 @@
       "title": "Methods for Analysis of Pre-Post Data in Clinical Research: A Comparison of Five Common Methods",
       "date": "2017-02-24",
       "year": 2017,
-      "citations": 242,
+      "citations": 243,
       "url": "https://doi.org/10.4172/2155-6180.1000334",
       "type": "article",
       "authors": "Nathaniel Sean O'Connell, Lin Dai, Yunyun Jiang, Jaime Lynn Speiser, Ralph C Ward, Wei Wei, Rachel M. Carroll, Mulugeta Gebregziabher",
