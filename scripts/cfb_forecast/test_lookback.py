@@ -92,7 +92,9 @@ class LookbackTests(unittest.TestCase):
                         self.assertLess(lb.instant(report['editions'][p['edition']]['saved_at']), lb.instant(game['date']))
 
     def test_export_records_real_creation_time_including_retrospective_fits(self):
+        created = not TASK.exists()
         TASK.mkdir(parents=True, exist_ok=True)
+        if created: self.addCleanup(TASK.rmdir)
         with tempfile.TemporaryDirectory(dir=TASK) as directory:
             meta = {'season': 2026, 'week': 1, 'input_key': 'test', 'through_date': '2026-08-20T00:00:00Z',
                     'observed_at': '2026-08-21T00:00:00Z', 'historical_reconstruction': True,
@@ -115,6 +117,68 @@ class LookbackTests(unittest.TestCase):
         saved = max(lb.instant(v) for v in stamps if v) + dt.timedelta(days=1)
         meta.update(saved_at=saved.isoformat(), historical_reconstruction=False)
         self.assertEqual(lb.timing(meta, (saved + dt.timedelta(days=1)).isoformat()), 'pregame')
+
+
+class NeutralOrientationTests(unittest.TestCase):
+    def setUp(self):
+        self.ident = '0' * 16
+        self.game = {**raw_game(), 'neutralSite': True}
+        score = {'mean': 21., 'median': 20., 'lo80': 7., 'hi80': 35., 'lo95': 1., 'hi95': 45.}
+        self.forecast = {'id': 1, 'home': '20', 'away': '10', 'neutral': True,
+            'date': self.game['startDate'], 'home_margin': -4.25, 'p_home': .39,
+            'margin_lo80': -17., 'margin_hi80': 8., 'margin_lo95': -30., 'margin_hi95': 20.,
+            'scores': {'home': score, 'away': {k: v + 7 for k, v in score.items()}}}
+        self.snapshot = {'meta': {'season': 2026, 'saved_at': '2026-11-21T16:00:00Z',
+            'observed_at': '2026-11-20T00:00:00Z', 'through_date': '2026-11-15T12:00:00Z'},
+            'games': [self.forecast]}
+        self.index = {'snapshots': [{'season': 2026, 'id': self.ident, 'file': f'forecast-{self.ident}.json'}]}
+
+    def build(self):
+        def read(path): return self.index if path.name == 'index.json' else self.snapshot
+        with patch.object(lb, 'read', side_effect=read), patch.object(lb, 'saved_games',
+                return_value=({1: self.game}, '2026-11-23T00:00:00Z')):
+            return lb.build(evidence={})[2026]['games'][0]
+
+    def test_neutral_swap_preserves_team_predictions_and_uncertainty(self):
+        original = copy.deepcopy(self.snapshot)
+        game = self.build(); p = game['predictions'][0]
+        self.assertEqual(game['home']['id'], '10')
+        self.assertEqual(p['home_margin'], 4.25)
+        self.assertAlmostEqual(p['p_home'], .61)
+        self.assertEqual([p[k] for k in ('margin_lo80', 'margin_hi80', 'margin_lo95', 'margin_hi95')],
+                         [-8., 17., -20., 30.])
+        self.assertEqual(p['scores'], {'home': self.forecast['scores']['away'], 'away': self.forecast['scores']['home']})
+        self.assertTrue(p['home_away_reversed'])
+        self.assertEqual(p['timing'], 'pregame')
+        # The team-relative forecast error is identical after reorientation.
+        self.assertEqual(abs(p['home_margin'] - (game['result']['home'] - game['result']['away'])),
+                         abs(self.forecast['home_margin'] - (game['result']['away'] - game['result']['home'])))
+        self.assertEqual(self.snapshot, original)
+
+    def test_margin_only_swap_does_not_invent_probability_or_ranges(self):
+        for key in ('p_home', 'scores', 'margin_lo80', 'margin_hi80', 'margin_lo95', 'margin_hi95'):
+            self.forecast.pop(key)
+        self.assertEqual(self.build()['predictions'][0], {'edition': self.ident, 'timing': 'pregame',
+                         'home_margin': 4.25, 'home_away_reversed': True})
+
+    def test_duplicates_changed_opponents_and_non_neutral_swaps_still_fail(self):
+        with self.subTest('duplicate'):
+            self.snapshot['games'].append(copy.deepcopy(self.forecast))
+            with self.assertRaisesRegex(ValueError, r'Duplicate game.*season 2026, game 1, forecast-'):
+                self.build()
+            self.snapshot['games'].pop()
+        for target_neutral, saved_neutral, home in ((False, True, '20'), (True, False, '20'),
+                                                   (True, None, '20'), (True, True, '99')):
+            with self.subTest(target_neutral=target_neutral, saved_neutral=saved_neutral, home=home):
+                self.game['neutralSite'] = target_neutral
+                self.forecast.update(neutral=saved_neutral, home=home)
+                with self.assertRaisesRegex(ValueError, r'mismatched teams.*season 2026, game 1, forecast-'):
+                    self.build()
+
+    def test_reorientation_does_not_turn_a_late_prediction_into_pregame(self):
+        self.snapshot['meta']['saved_at'] = '2026-11-22T00:00:00Z'
+        self.game['startDate'] = '2026-11-24T00:00:00Z'
+        self.assertEqual(self.build()['predictions'][0]['timing'], 'after_kickoff')
 
 
 if __name__ == '__main__': unittest.main()

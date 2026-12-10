@@ -72,7 +72,7 @@ def game_row(raw, checked, corrections):
             'result': final, 'predictions': []}
 
 
-def projection(game, edition, provenance):
+def projection(game, edition, provenance, *, reverse=False):
     result = {'edition': edition, 'timing': provenance, 'home_margin': game['home_margin']}
     if not finite(result['home_margin']):
         raise ValueError('Nonfinite lookback margin')
@@ -93,6 +93,19 @@ def projection(game, edition, provenance):
             if not all(finite(v) and v >= 0 for v in values.values()):
                 raise ValueError('Invalid saved team-score prediction')
             result['scores'][side] = values
+    if reverse:
+        # At neutral sites the provider can swap nominal home/away labels.
+        # Express the same frozen prediction in the results feed's orientation.
+        result['home_margin'] = -result['home_margin']
+        if 'p_home' in result:
+            result['p_home'] = 1 - result['p_home']
+        for level in (80, 95):
+            low, high = (f'margin_{side}{level}' for side in ('lo', 'hi'))
+            if low in result:
+                result[low], result[high] = -result[high], -result[low]
+        if 'scores' in result:
+            result['scores'] = {'home': result['scores']['away'], 'away': result['scores']['home']}
+        result['home_away_reversed'] = True
     return result
 
 
@@ -129,15 +142,22 @@ def build(public=PUBLIC, seasons=ROOT / '_cfb_data/seasons', evidence=None):
             'caveat': meta.get('prior_caveat', '')}
         seen = set()
         for game in snapshot['games']:
-            target = entry(year, game['id'])
-            if (game['id'] in seen or str(game['home']) != target['home']['id']
-                    or str(game['away']) != target['away']['id']):
-                raise ValueError('Duplicate game or mismatched teams in saved forecast')
+            context = f"season {year}, game {game['id']}, {row['file']}"
+            if game['id'] in seen:
+                raise ValueError('Duplicate game in saved forecast: ' + context)
             seen.add(game['id'])
+            target = entry(year, game['id'])
+            original = (str(game['home']), str(game['away']))
+            current = (target['home']['id'], target['away']['id'])
+            reverse = (original == current[::-1]
+                       and game.get('neutral') is True and target['neutral'] is True)
+            if original != current and not reverse:
+                raise ValueError(f'Saved forecast has mismatched teams: {context}; '
+                                 f'forecast home/away {original}, results home/away {current}')
             # Rescheduling cannot retroactively turn an after-kickoff prediction
             # into a genuine pregame estimate. Check both recorded kickoffs.
             cutoff = min(instant(game['date']), instant(target['date'])).isoformat()
-            target['predictions'].append(projection(game, edition, timing(meta, cutoff)))
+            target['predictions'].append(projection(game, edition, timing(meta, cutoff), reverse=reverse))
 
     for period, rows in evidence.items():
         seen = set()
