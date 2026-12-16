@@ -79,6 +79,30 @@ content:
       - {name: code, label: Code URL (optional), type: string}
       - {name: body, label: Details, type: rich-text, options: {format: markdown, media: images, switcher: true, rename: random}}
 
+  - name: software
+    label: Software
+    type: collection
+    path: _software
+    format: yaml-frontmatter
+    filename: "{primary}.md"
+    subfolders: false
+    view: {primary: title, fields: [title, kind, status, order, published]}
+    fields:
+      - {name: title, label: Project name, type: string, required: true}
+      - {name: kind, label: Software type, type: string, required: true, default: "R package"}
+      - {name: summary, label: Short description, type: text, required: true}
+      - {name: status, label: Status (optional), type: string}
+      - name: links
+        label: Project links
+        type: object
+        list: true
+        fields:
+          - {name: label, label: Link label, type: string, required: true}
+          - {name: url, label: Link URL, type: string, required: true}
+      - {name: order, label: Display order (lowest first), type: number, default: 100}
+      - {name: published, label: Publish on the website, type: boolean, default: false}
+      - {name: body, label: Details or examples (optional), type: rich-text, options: {format: markdown, media: images, switcher: true, rename: random}}
+
   - name: talks
     label: Talks & seminars
     type: collection

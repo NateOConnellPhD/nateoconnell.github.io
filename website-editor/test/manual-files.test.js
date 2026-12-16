@@ -7,7 +7,7 @@ import { checkFileExpectations, workingFileSha } from '../lib/site-chat.js';
 import { blobSha } from '../lib/security.js';
 
 test('Add content displays the same destination the server uses for each content type', () => {
-  for (const [kind, path] of [['post', '_posts/2026-11-11-new-result.md'], ['research', '_research/new-result.md'], ['talk', '_talks/2026-11-11-new-result.md']]) {
+  for (const [kind, path] of [['post', '_posts/2026-11-11-new-result.md'], ['research', '_research/new-result.md'], ['software', '_software/new-result.md'], ['talk', '_talks/2026-11-11-new-result.md']]) {
     assert.equal(contentPath(kind, 'new-result', '2026-11-11'), path);
     assert.equal(newPath(kind, 'new-result', '2026-11-11'), path);
   }

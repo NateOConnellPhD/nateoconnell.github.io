@@ -4,6 +4,7 @@ export const librarySections = {
   pages: { label: 'Pages', kinds: ['home', 'profile', 'about', 'cv', 'introductions'] },
   posts: { label: 'Blog posts', kinds: ['post'], create: 'post', action: 'New post' },
   research: { label: 'Research', kinds: ['research'], create: 'research', action: 'Add research' },
+  software: { label: 'Software', kinds: ['software'], create: 'software', action: 'Add software' },
   talks: { label: 'Talks', kinds: ['talk'], create: 'talk', action: 'Add talk' }
 };
 

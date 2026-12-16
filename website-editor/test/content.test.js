@@ -1,9 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
-import { parseSource, serialize, validateDocument } from '../lib/content.js';
+import { newPath, parseSource, serialize, validateDocument } from '../lib/content.js';
 import { preparePublish } from '../lib/drafts.js';
-import { schemas } from '../public/schema.js';
+import { initialFields, kindForPath, schemas } from '../public/schema.js';
+import { sectionItems } from '../public/library.js';
 
 const root = new URL('../../', import.meta.url);
 test('blog descriptions may be drafted empty but must be present before publishing', () => {
@@ -17,9 +18,26 @@ test('blog descriptions may be drafted empty but must be present before publishi
   const described = { ...document, fields: { ...document.fields, description: 'The author’s short description.' } };
   assert.equal(validateDocument(described, true).fields.description, described.fields.description);
 });
+test('software drafts support other tools and require complete, safe links at publication', () => {
+  const path = newPath('software', 'model-explorer');
+  const draft = { path, kind: kindForPath(path), fields: { ...initialFields('software'), title: 'Model Explorer' }, body: '' };
+  assert.deepEqual(sectionItems([draft, { kind: 'research' }], 'software'), [draft]);
+  assert.doesNotThrow(() => validateDocument(draft));
+  assert.throws(() => validateDocument(draft, true), /Short description/);
+  const fields = { ...draft.fields, kind: 'Web app', summary: 'Compare models.', published: false };
+  for (const link of [{ label: 'Try it' }, { url: '/demo/' }]) {
+    const partial = { ...draft, fields: { ...fields, links: [link] } };
+    assert.doesNotThrow(() => validateDocument(partial));
+    assert.throws(() => validateDocument(partial, true), /required before publishing/);
+  }
+  fields.links = [{ label: 'Try it', url: '/demo/' }, { label: 'Docs', url: 'https://example.org/docs' }];
+  assert.deepEqual(validateDocument({ ...draft, fields }, true).fields, fields);
+  fields.links[0].url = 'javascript:alert(1)';
+  assert.throws(() => validateDocument({ ...draft, fields }), /Links must use/);
+});
 test('all existing editable documents can be opened and round-tripped without losing fields', async () => {
   const files = Object.values(schemas).filter(s => s.path).map(s => s.path);
-  for (const folder of ['_posts', '_research', '_talks']) for (const file of await readdir(new URL(folder + '/', root))) if (file.endsWith('.md')) files.push(`${folder}/${file}`);
+  for (const { folder } of Object.values(schemas).filter(s => s.folder)) for (const file of await readdir(new URL(folder + '/', root))) if (file.endsWith('.md')) files.push(`${folder}/${file}`);
   for (const path of files) {
     const source = await readFile(new URL(path, root), 'utf8');
     const parsed = await parseSource(path, source);

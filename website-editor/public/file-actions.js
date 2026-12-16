@@ -19,7 +19,7 @@ export function createFileActions({ lookup, openFile, saveUpload }) {
     $('file-action-path').value = path; $('file-action-path').readOnly = mode === 'replace';
     $('file-action-path').placeholder = mode === 'new' ? '_pages/my-page.md' : 'assets/files/my-document.pdf';
     $('file-action-help').textContent = mode === 'new'
-      ? 'Choose the exact folder and filename. This opens a blank source editor; save it to propose a new file. Use Add content for a blog post, research entry or talk.'
+      ? 'Choose the exact folder and filename. Save the new file to propose it for review. Use Add content for a blog post, research entry, software project, or talk.'
       : 'Images default to assets/images/; other files default to assets/files/. You can choose another destination. Uploading does not automatically add a link or image to a page.';
     $('file-action-dialog').showModal();
   }

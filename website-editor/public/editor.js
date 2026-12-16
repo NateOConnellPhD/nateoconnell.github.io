@@ -104,7 +104,7 @@ function renderList() {
       for (const folder of pieces.slice(0, -1)) { if (!branch.folders.has(folder)) branch.folders.set(folder, { folders: new Map(), files: [] }); branch = branch.folders.get(folder); }
       branch.files.push(item);
     }
-    const labels = { _pages: 'Pages', _posts: 'Blog posts', _research: 'Research', _talks: 'Talks', _layouts: 'Page layouts', _includes: 'Shared components', _data: 'Site data', assets: 'Images, styles & scripts', 'website-editor': 'Editor application', '.github': 'GitHub configuration' };
+    const labels = { _pages: 'Pages', _posts: 'Blog posts', _research: 'Research', _software: 'Software', _talks: 'Talks', _layouts: 'Page layouts', _includes: 'Shared components', _data: 'Site data', assets: 'Images, styles & scripts', 'website-editor': 'Editor application', '.github': 'GitHub configuration' };
     function draw(branch, parent, depth = 0) {
       for (const [name, child] of [...branch.folders].sort(([a], [b]) => a.localeCompare(b))) {
         const details = element('details', undefined, 'project-folder'); details.open = Boolean(query) || depth === 0 && ['_pages', '_research'].includes(name);
@@ -244,6 +244,7 @@ function renderFields() {
     doc.fields[key] = value; dirty(); if (key === 'title') $('document-title').textContent = value || 'Untitled';
   }));
   $('body-area').hidden = !schema.body; $('body').value = doc.body || '';
+  $('body').placeholder = doc.kind === 'software' ? 'Optional details, installation instructions, or an example in Markdown…' : 'Write your post in Markdown…';
 }
 async function save() {
   if (!state.draft || !state.dirty) return;
@@ -269,10 +270,23 @@ function preview(doc, container) {
   container.replaceChildren();
   const schema = schemas[doc.kind];
   if (schema.body) {
+    if (doc.kind === 'software') container.append(element('p', [doc.fields.kind, doc.fields.status].filter(Boolean).join(' · '), 'small'));
     container.append(element('h1', doc.fields.title || schema.label));
     if (doc.fields.description || doc.fields.summary) container.append(element('p', doc.fields.description || doc.fields.summary));
     if (doc.fields.cover) { const img = element('img'); img.alt = doc.fields.cover_alt || ''; container.append(img); imageResolver(img, doc.fields.cover); }
     markdown(container, doc.body, imageResolver);
+    if (doc.kind === 'software') {
+      const links = element('p');
+      for (const { label, url } of doc.fields.links || []) {
+        const target = linkTarget(url);
+        if (!target || !label) continue;
+        const link = element('a', label);
+        link.href = target; link.target = '_blank'; link.rel = 'noopener noreferrer';
+        if (links.childElementCount) links.append(' · ');
+        links.append(link);
+      }
+      if (links.childElementCount) container.append(links);
+    }
   } else for (const [key, spec] of Object.entries(schema.fields)) {
     const value = doc.fields[key]; if (value === '' || value === undefined) continue;
     container.append(element('h2', spec.label));
@@ -357,7 +371,14 @@ $('filter').addEventListener('input', renderList);
 $('content-section').addEventListener('change', () => { library.section = $('content-section').value; $('filter').value = ''; renderList(); });
 for (const id of ['project-open', 'chat-project-open', 'chat-changes-open', 'file-browse']) $(id).addEventListener('click', renderList);
 for (const tab of ['drafts','content','files']) $(tab + '-tab').addEventListener('click', () => { state.list = tab; $('filter').value = ''; for (const name of ['drafts','content','files']) $(name + '-tab').setAttribute('aria-pressed', String(tab === name)); renderList(); });
-function newDestination() { $('new-destination').textContent = 'Website destination: ' + contentPath($('new-kind').value, $('new-slug').value || 'your-title', $('new-date').value || 'YYYY-MM-DD'); }
+function newDestination() {
+  const kind = $('new-kind').value;
+  const software = kind === 'software';
+  $('new-date').hidden = software; $('new-date').required = !software;
+  document.querySelector('label[for="new-date"]').hidden = software;
+  document.querySelector('label[for="new-title"]').textContent = software ? 'Project name' : 'Title';
+  $('new-destination').textContent = 'Website destination: ' + contentPath(kind, $('new-slug').value || 'your-title', $('new-date').value || 'YYYY-MM-DD');
+}
 function newDialog(kind) {
   const post = kind === 'post';
   $('new-dialog').querySelector('h2').textContent = post ? 'New blog post' : 'Add content';

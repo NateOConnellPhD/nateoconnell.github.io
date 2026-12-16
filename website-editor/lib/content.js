@@ -20,6 +20,11 @@ function safeUrl(value) {
   try { if (['https:', 'http:', 'mailto:'].includes(new URL(value).protocol)) return value; } catch { /* reject */ }
   throw new HttpError(400, 'Links must use https://, http://, mailto:, or a site path beginning with /.');
 }
+function checkFields(values, specs, publish) {
+  const fields = Object.fromEntries(Object.entries(values).map(([key, entry]) => [key, checkField(entry, specs[key], publish)]));
+  if (publish) for (const [key, spec] of Object.entries(specs)) if (spec.required && !Object.hasOwn(fields, key)) checkField(undefined, spec, true);
+  return fields;
+}
 function checkField(value, spec, publish) {
   if (value === undefined || value === null) value = spec.type === 'boolean' ? false : spec.type === 'tags' || spec.type === 'list' ? [] : spec.type === 'number' ? 0 : '';
   if (spec.type === 'boolean') { if (typeof value !== 'boolean') throw new HttpError(400, `Invalid ${spec.label}.`); return value; }
@@ -32,7 +37,7 @@ function checkField(value, spec, publish) {
     if (!Array.isArray(value) || value.length > 30) throw new HttpError(400, `Invalid ${spec.label}.`);
     return value.map(item => {
       if (!item || typeof item !== 'object' || Array.isArray(item) || Object.keys(item).some(key => !Object.hasOwn(spec.fields, key))) throw new HttpError(400, 'Invalid list entry.');
-      return Object.fromEntries(Object.entries(item).map(([key, entry]) => [key, checkField(entry, spec.fields[key], publish)]));
+      return checkFields(item, spec.fields, publish);
     });
   }
   const result = safeText(value);
@@ -45,8 +50,7 @@ export function validateDocument(document, publish = false) {
   if (!document || kindForPath(document.path) !== document.kind || !Object.hasOwn(schemas, document.kind)) throw new HttpError(403, 'This file is outside the editor’s content scope.');
   const schema = schemas[document.kind];
   if (!document.fields || typeof document.fields !== 'object' || Array.isArray(document.fields) || Object.keys(document.fields).some(key => !Object.hasOwn(schema.fields, key))) throw new HttpError(400, 'Unknown content field.');
-  const fields = Object.fromEntries(Object.entries(document.fields).map(([key, entry]) => [key, checkField(entry, schema.fields[key], publish)]));
-  if (publish) for (const [key, spec] of Object.entries(schema.fields)) if (spec.required && !Object.hasOwn(fields, key)) checkField(undefined, spec, true);
+  const fields = checkFields(document.fields, schema.fields, publish);
   if (publish && document.kind === 'post') {
     const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
     if (fields.date > today) throw new HttpError(400, 'Future-dated posts need a later site build. Keep this as a private draft until its publication date.');
@@ -102,7 +106,8 @@ export async function serialize(document, original = '', publish = false) {
 }
 export function newPath(kind, slug, date) {
   const schema = schemas[kind];
-  if (!schema?.folder || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug || '') || slug.length > 100 || !/^\d{4}-\d{2}-\d{2}$/.test(date || '')) throw new HttpError(400, 'Choose a title slug and a valid date.');
+  if (!schema?.folder || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug || '') || slug.length > 100) throw new HttpError(400, 'Choose a valid link name.');
+  if (kind !== 'software' && !/^\d{4}-\d{2}-\d{2}$/.test(date || '')) throw new HttpError(400, 'Choose a valid date.');
   return contentPath(kind, slug, date);
 }
 export function imageUpload(data) {

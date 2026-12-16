@@ -105,7 +105,7 @@ async function metadata(path, text) {
     if (!value || typeof value !== 'object' || Array.isArray(value)) throw new HttpError(400, `Expected front matter fields in ${path}.`);
     return value;
   }
-  if (/^_(posts|pages|research|talks)\//.test(path)) throw new HttpError(400, `Missing front matter in ${path}.`);
+  if (/^_(posts|pages|research|software|talks)\//.test(path)) throw new HttpError(400, `Missing front matter in ${path}.`);
   return {};
 }
 export async function validateSiteChanges(changes) {

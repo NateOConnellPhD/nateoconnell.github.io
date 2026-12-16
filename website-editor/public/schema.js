@@ -16,6 +16,17 @@ export const schemas = {
     summary: long('Summary'), link: text('Paper or project link', { url: true }), pdf: text('PDF link', { url: true }), code: text('Code link', { url: true }),
     order: { label: 'Display order', type: 'number' }, featured: { label: 'Feature on the homepage', type: 'boolean' }, ...visible
   } },
+  software: { label: 'Software', folder: '_software', body: true, fields: {
+    title: text('Project name', { required: true }),
+    kind: text('Software type', { required: true, help: 'For example, R package, Python library, or web app.' }),
+    summary: long('Short description', { required: true, help: 'Describe what someone can do with this tool.' }),
+    status: text('Status (optional)'),
+    links: { label: 'Project links', type: 'list', fields: {
+      label: text('Link label', { required: true, help: 'For example, GitHub, CRAN, Documentation, or Try the app.' }),
+      url: text('Link URL', { url: true, required: true })
+    } },
+    order: { label: 'Display order (lowest first)', type: 'number' }, ...visible
+  } },
   talk: { label: 'Talk', folder: '_talks', body: true, fields: {
     title: common.title, kind: { label: 'Format', type: 'select', options: ['Talk', 'Seminar', 'Grand rounds', 'Workshop', 'Panel', 'Lecture'] },
     event_date: { label: 'Event date', type: 'date', required: true }, venue: text('Event or host'), summary: long('Description'),
@@ -46,11 +57,13 @@ export function kindForPath(path) {
   return null;
 }
 export function contentPath(kind, slug, date) {
-  return `${schemas[kind].folder}/${kind === 'research' ? '' : date + '-'}${slug}.md`;
+  const prefix = kind === 'post' || kind === 'talk' ? date + '-' : '';
+  return `${schemas[kind].folder}/${prefix}${slug}.md`;
 }
 export const initialFields = (kind, date) => ({
   ...(schemas[kind]?.fields.published ? { published: true } : {}),
   ...(kind === 'post' ? { date, tags: [], comments: true } : {}),
   ...(kind === 'talk' ? { event_date: date, kind: 'Talk' } : {}),
+  ...(kind === 'software' ? { kind: 'R package', links: [], order: 100 } : {}),
   ...(kind === 'research' ? { kind: 'Manuscript', area: 'Methods & theory', year: Number(date.slice(0, 4)), order: 10, featured: false } : {})
 });
