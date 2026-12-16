@@ -36,6 +36,8 @@ collections:
   research:
     output: true
     permalink: /research/:name/
+  software:
+    output: false
   talks:
     output: true
     permalink: /talks/:name/
@@ -44,5 +46,7 @@ defaults:
     values: {layout: post, section: blog, published: false, comments: true}
   - scope: {path: "", type: research}
     values: {layout: research-item, section: research, area: "Methods & theory", published: false}
+  - scope: {path: "", type: software}
+    values: {order: 100, published: false}
   - scope: {path: "", type: talks}
     values: {layout: talk, section: talks, published: false}

@@ -1,0 +1,39 @@
+---
+layout: default
+title: Software
+section: software
+permalink: /software/
+description: "R packages and other research software by Nathaniel O’Connell for working with clustered data and estimating uncertainty in cross-validation."
+---
+<div class="wrap page-shell">
+  <header class="page-heading">
+    <p class="eyebrow">R packages & tools</p>
+    <h1>Software<span class="accent">.</span></h1>
+  </header>
+  {% assign projects = site.software | where: 'published', true | sort: 'order' %}
+  {% for project in projects %}
+    <article class="work-row software-row" id="{{ project.slug | escape }}" aria-labelledby="{{ project.slug | escape }}-title">
+      <div class="row-meta">
+        <span>{{ project.kind | escape }}</span>
+        {% if project.status and project.status != empty %}<span>{{ project.status | escape }}</span>{% endif %}
+      </div>
+      <div>
+        <h2 id="{{ project.slug | escape }}-title">{{ project.title | escape }}</h2>
+        <p>{{ project.summary | escape }}</p>
+        {% assign details = project.content | strip %}
+        {% if details != empty %}<div class="prose">{% include content.html body=details %}</div>{% endif %}
+        {% if project.links and project.links != empty %}
+          <div class="resource-links">
+            {% for link in project.links %}
+              {% if link.url and link.url != empty and link.label and link.label != empty %}
+                <a class="text-link" href="{{ link.url | relative_url | escape }}">{{ link.label | escape }}<span class="sr-only"> for {{ project.title | escape }}</span> <span aria-hidden="true">↗</span></a>
+              {% endif %}
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+    </article>
+  {% else %}
+    <p class="empty-state">No software projects are listed yet.</p>
+  {% endfor %}
+</div>
