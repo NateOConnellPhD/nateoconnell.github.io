@@ -1,7 +1,7 @@
 {
   "source": "OpenAlex",
   "author_url": "https://openalex.org/A5014494071",
-  "updated": "2026-12-15",
+  "updated": "2026-12-21",
   "items": [
     {
       "id": "https://openalex.org/W7226013071",
@@ -11,7 +11,7 @@
       "citations": 1,
       "url": "https://doi.org/10.1001/jamanetworkopen.2026.44016",
       "type": "article",
-      "authors": "Lindsay Thompson Munn, Nathaniel Sean O'Connell, Carolyn Huffman, Esita Patel, Kristie L. Foley, Cheryl Bland Jones, Jason P. Stopyra",
+      "authors": "Lindsay Thompson Munn, Nathaniel Sean O'Connell, Carolyn Huffman, Esita Y. Patel, Kristie L. Foley, Cheryl Bland Jones, Jason P. Stopyra",
       "venue": "JAMA Network Open"
     },
     {
@@ -19,7 +19,7 @@
       "title": "A Theory of Cross-Validation Variance",
       "date": "2026-11-10",
       "year": 2026,
-      "citations": 1,
+      "citations": 2,
       "url": "https://doi.org/10.48550/arxiv.2611.14463",
       "type": "preprint",
       "authors": "Nathaniel Sean O'Connell, Jaime Lynn Speiser",
@@ -44,7 +44,7 @@
       "citations": 0,
       "url": "https://doi.org/10.2196/preprints.110523",
       "type": "preprint",
-      "authors": "Naveen Muthu, Adam Moses, Evan William Orenstein, Swaminathan Kandaswamy, Juan D. Chaparro, Matthew J. Molloy, Philip A. Hagedorn, Brooke T. Luo, Allison B. McCoy, Anne Fallon, Lauren M. Hess, Adam C. Dziorny, Justin B. Moore, Joseph Rigdon, Nathaniel Sean O'Connell, Eric S. Kirkendall",
+      "authors": "Naveen Muthu, Adam Moses, Evan William Orenstein, Swaminathan Kandaswamy, Juan D. Chaparro, Matthew J. Molloy, Philip A. Hagedorn, Brooke T. Luo, Allison B. McCoy, Anne Fallon, Lauren M. Hess, Adam C. Dziorny, Justin B. Moore, Joseph Rigdon, Nathaniel Sean O'Connell, Eric Steven Kirkendall",
       "venue": ""
     },
     {
@@ -85,7 +85,7 @@
       "title": "Associations of the Composite Pulmonary Embolism Shock Score in the Emergency Department With Short-Term Clinical Outcomes",
       "date": "2026-05-14",
       "year": 2026,
-      "citations": 1,
+      "citations": 2,
       "url": "https://doi.org/10.1016/j.annemergmed.2026.03.008",
       "type": "article",
       "authors": "Anthony J. Weekes, Jaron D. Raper, Dasia E. Esener, Jillian Davison, Jeremy S. Boyd, Jason T. Nomura, Abeid Anslip, Nathaniel Sean O'Connell",
@@ -132,7 +132,7 @@
       "citations": 8,
       "url": "https://doi.org/10.1001/jamanetworkopen.2026.3290",
       "type": "article",
-      "authors": "Ashish Kumar Khanna, Nathaniel Sean O'Connell, Amit K. Saha, Megan Henley Hicks, Robert S. Weller, Lynnette C. Harris, Bruce D. Cusson, Ann Faris, Carolyn Huffman, Scott Segal, Brian J. Wells, Eric S. Kirkendall, Daniel I. Sessler",
+      "authors": "Ashish Kumar Khanna, Nathaniel Sean O'Connell, Amit K. Saha, Megan Henley Hicks, Robert S. Weller, Lynnette C. Harris, Bruce D. Cusson, Ann Faris, Carolyn Huffman, Scott Segal, Brian J. Wells, Eric Steven Kirkendall, Daniel I. Sessler",
       "venue": "JAMA Network Open"
     },
     {
@@ -206,7 +206,7 @@
       "title": "Overall side‐effect bother consistently associated with early treatment discontinuation due to adverse events in four clinical trials with various cancer types and treatments",
       "date": "2025-10-15",
       "year": 2025,
-      "citations": 6,
+      "citations": 7,
       "url": "https://doi.org/10.1002/cncr.70084",
       "type": "article",
       "authors": "John Devin Peipert, Shaili Ganatra, Fengmin Zhao, Ju‐Whei Lee, Jessica K. Roydhouse, Edward H. Ip, Nathaniel Sean O'Connell, Ruth C. Carlos, Noah Graham, Mary Lou Smith, Ilana F. Gareen, Ahmad A. Tarhini, Tait D. Shanafelt, Vered Stearns, Pamela J. Raper, David F Cella, Robert J. Gray, Lynne I. Wagner",
@@ -221,7 +221,7 @@
       "url": "https://doi.org/10.1111/head.15065",
       "type": "article",
       "authors": "Rebecca Erwin Wells, Junelyn Floyd, Hannah O’Brien, Nicole Tamol, Caroline Oliver, Camden Nelson, Joshua Phillips, Paige M. Estave, Shivani Vaidya, Brian Moore, Katherine Hamilton, Ellie Adam, Nathaniel Sean O'Connell, Justin B. Moore, Richard B. Lipton, Timothy T. Houle, Zev Schuman‐Olivier, Paula M. Gardiner, Scott W. Powers, the BE WELL with Migraine Champion Providers Network™",
-      "venue": "Headache The Journal of Head and Face Pain"
+      "venue": "Headache: The Journal of Head and Face Pain"
     },
     {
       "id": "https://openalex.org/W4414748946",
@@ -254,17 +254,17 @@
       "url": "https://doi.org/10.1111/head.15000",
       "type": "review",
       "authors": "Rebecca Erwin Wells, David Anthony Seminowicz, Nathaniel Sean O'Connell, Elizabeth Loder",
-      "venue": "Headache The Journal of Head and Face Pain"
+      "venue": "Headache: The Journal of Head and Face Pain"
     },
     {
       "id": "https://openalex.org/W4403406003",
       "title": "Computational Pathology for Accurate Prediction of Breast Cancer Recurrence: Development and Validation of a Deep Learning–Based Tool",
       "date": "2025-07-16",
       "year": 2025,
-      "citations": 25,
+      "citations": 26,
       "url": "https://doi.org/10.1016/j.modpat.2025.100847",
       "type": "article",
-      "authors": "Ziyu Su, Yongxin Guo, Robert Wesolowski, Gary H. Tozbikian, Nathaniel Sean O'Connell, Muhammad Khalid Khan Niazi, Metin N. Gürcan",
+      "authors": "Ziyu Su, Yongxin Guo, Robert Wesolowski, Gary H. Tozbikian, Nathaniel Sean O'Connell, Muhammad Khalid Khan Niazi, Metin Nafi Gurcan",
       "venue": "Modern Pathology"
     },
     {
@@ -327,7 +327,7 @@
       "title": "A comparison of random forest variable selection methods for regression modeling of continuous outcomes",
       "date": "2025-03-01",
       "year": 2025,
-      "citations": 41,
+      "citations": 43,
       "url": "https://doi.org/10.1093/bib/bbaf096",
       "type": "article",
       "authors": "Nathaniel Sean O'Connell, Byron C. Jaeger, Garrett Scott Bullock, Jaime Lynn Speiser",
@@ -382,7 +382,7 @@
       "title": "Job-Related Factors Associated with Burnout and Work Engagement in Emergency Nurses: Evidence to Inform Systems-Focused Interventions",
       "date": "2024-11-10",
       "year": 2024,
-      "citations": 41,
+      "citations": 43,
       "url": "https://doi.org/10.1016/j.jen.2024.10.007",
       "type": "article",
       "authors": "Lindsay Thompson Munn, Nathaniel Sean O'Connell, Carolyn Huffman, Stephanie McDonald, Michael A. Gibbs, Chadwick D. Miller, Suzanne C. Danhauer, Michelle Reed, Leslie Mason, Kristie L. Foley, Jason P. Stopyra, Sabina B. Gesell",
@@ -430,7 +430,7 @@
       "url": "https://doi.org/10.1016/j.jaccao.2024.05.003",
       "type": "article",
       "authors": "Kerryn W. Reding, Warren Szewczyk, Ralph B. D’Agostino Jr., Nathaniel Sean O'Connell, Alexi L. Vasbinder, Moriah P. Bellissimo, Alexander R. Lucas, Vanessa B. Sheppard, Arnethea L. Sutton, Bonnie Ky, Glenn Jay Lesser, William Gregory Hundley",
-      "venue": "JACC CardioOncology"
+      "venue": "JACC: CardioOncology"
     },
     {
       "id": "https://openalex.org/W4399388544",
@@ -441,7 +441,7 @@
       "url": "https://doi.org/10.1111/head.14730",
       "type": "editorial",
       "authors": "Rebecca Erwin Wells, Nathaniel Sean O'Connell, Mia Tova Minen",
-      "venue": "Headache The Journal of Head and Face Pain"
+      "venue": "Headache: The Journal of Head and Face Pain"
     },
     {
       "id": "https://openalex.org/W4396587459",
@@ -470,7 +470,7 @@
       "title": "Hypertension Severity and Declines in Left Ventricular Ejection Fraction Among Women Receiving Adjuvant Chemotherapy for Breast Cancer (WF-97415 UPBEAT)",
       "date": "2024-04-18",
       "year": 2024,
-      "citations": 7,
+      "citations": 8,
       "url": "https://doi.org/10.1161/hypertensionaha.123.21817",
       "type": "article",
       "authors": "Riya Garg, Ralph B. D’Agostino Jr, Nathaniel Sean O'Connell, Glenn Jay Lesser, Fadi N. Salloum, Anika L Hines, Giselle C. Meléndez, Jennifer H. Jordan, Bonnie Ky, Lynne I. Wagner, Arnethea L. Sutton, Wendy J. Bottinor, Kristine C. Olson, Amy C. Ladd, William Gregory Hundley, the UPBEAT Study Team",
@@ -580,10 +580,10 @@
       "title": "Incidence, severity and detection of blood pressure and heart rate perturbations in postoperative ward patients after noncardiac surgery",
       "date": "2023-06-08",
       "year": 2023,
-      "citations": 28,
+      "citations": 29,
       "url": "https://doi.org/10.1016/j.jclinane.2023.111159",
       "type": "article",
-      "authors": "Ashish Kumar Khanna, Nathaniel Sean O'Connell, Sanchit Ahuja, Amit K. Saha, Lynnette C. Harris, Bruce D. Cusson, Ann Faris, Carolyn Huffman, Saraschandra Vallabhajosyula, Clancy J. Clark, Scott Segal, Brian J. Wells, Eric S. Kirkendall, Daniel I. Sessler",
+      "authors": "Ashish Kumar Khanna, Nathaniel Sean O'Connell, Sanchit Ahuja, Amit K. Saha, Lynnette C. Harris, Bruce D. Cusson, Ann Faris, Carolyn Huffman, Saraschandra Vallabhajosyula, Clancy J. Clark, Scott Segal, Brian J. Wells, Eric Steven Kirkendall, Daniel I. Sessler",
       "venue": "Journal of Clinical Anesthesia"
     },
     {
@@ -595,7 +595,7 @@
       "url": "https://doi.org/10.1016/j.jaccao.2023.04.002",
       "type": "article",
       "authors": "Alexander R. Lucas, Ralph D’Agostino Jr., Jennifer H. Jordan, Kerryn W. Reding, Nathaniel Sean O'Connell, Giselle C. Meléndez, Fadi N. Salloum, Kathryn E. Weaver, Glenn Jay Lesser, William Gregory Hundley",
-      "venue": "JACC CardioOncology"
+      "venue": "JACC: CardioOncology"
     },
     {
       "id": "https://openalex.org/W4379346598",
@@ -627,7 +627,7 @@
       "citations": 4,
       "url": "https://doi.org/10.4187/respcare.10803",
       "type": "editorial",
-      "authors": "Kevin W. Gibbs, Jonathan L Forbes, Kelsey J Harrison, Jennifer Krall, Aubrae A. Isenhart, Stephanie Parks Taylor, Robert Martin, Nathaniel Sean O'Connell, Rita N. Bakhru, Jessica A. Palakshappa, Daniel Clark Files",
+      "authors": "Kevin W. Gibbs, Jonathan L Forbes, Kelsey J Harrison, Jennifer Krall, Aubrae A. Isenhart, Stephanie Parks Taylor, Robert S. Martin, Nathaniel Sean O'Connell, Rita N. Bakhru, Jessica A. Palakshappa, Daniel Clark Files",
       "venue": "Respiratory Care"
     },
     {
@@ -646,11 +646,11 @@
       "title": "Reduced Thoracic Aortic Distensibility Upon Breast Cancer Diagnosis (WF-97415 and WF-98213)",
       "date": "2023-03-07",
       "year": 2023,
-      "citations": 0,
+      "citations": 1,
       "url": "https://doi.org/10.1016/j.jaccao.2022.11.018",
       "type": "article",
       "authors": "Suhas Suddala, Nathaniel Sean O'Connell, Ralph D’Agostino Jr, Amy C. Ladd, Alexander R. Lucas, Jennifer H. Jordan, Fadi N. Salloum, Bonnie Ky, Mary Helen Hackney, William Gregory Hundley",
-      "venue": "JACC CardioOncology"
+      "venue": "JACC: CardioOncology"
     },
     {
       "id": "https://openalex.org/W4323036119",
@@ -694,7 +694,7 @@
       "url": "https://doi.org/10.1111/head.14481",
       "type": "article",
       "authors": "Paige M. Estave, Caitlyn Margol, Summerlyn Beeghly, R Stuart Anderson, Mariam Shakir, Alexandra M Coffield, Julia Byrnes, Nathaniel Sean O'Connell, Elizabeth K. Seng, Paula M. Gardiner, Rebecca Erwin Wells",
-      "venue": "Headache The Journal of Head and Face Pain"
+      "venue": "Headache: The Journal of Head and Face Pain"
     },
     {
       "id": "https://openalex.org/W4321379196",
@@ -705,7 +705,7 @@
       "url": "https://doi.org/10.1016/j.jaccao.2023.01.006",
       "type": "article",
       "authors": "Moriah P. Bellissimo, Kerryn W. Reding, Nathaniel Sean O'Connell, Ralph B. D’Agostino Jr., Leila Mabudian, Emily M. Heiston, Amy C. Ladd, Kathryn E. Weaver, Glenn Jay Lesser, Bernard F. Fuemmeler, Fadi N. Salloum, William Gregory Hundley",
-      "venue": "JACC CardioOncology"
+      "venue": "JACC: CardioOncology"
     },
     {
       "id": "https://openalex.org/W4311780506",
@@ -759,7 +759,7 @@
       "citations": 5,
       "url": "https://doi.org/10.1513/annalsats.202203-200rl",
       "type": "article",
-      "authors": "Kevin W. Gibbs, Jonathan L Forbes, Nathaniel Sean O'Connell, Robert Martin, Rita N. Bakhru, Jessica A. Palakshappa, Daniel Clark Files",
+      "authors": "Kevin W. Gibbs, Jonathan L Forbes, Nathaniel Sean O'Connell, Robert S. Martin, Rita N. Bakhru, Jessica A. Palakshappa, Daniel Clark Files",
       "venue": "Annals of the American Thoracic Society"
     },
     {
@@ -778,7 +778,7 @@
       "title": "Statins and Left Ventricular Ejection Fraction Following Doxorubicin Treatment",
       "date": "2022-08-18",
       "year": 2022,
-      "citations": 165,
+      "citations": 166,
       "url": "https://doi.org/10.1056/evidoa2200097",
       "type": "article",
       "authors": "William Gregory Hundley, Ralph D’Agostino, Teresa Crotts, Karen Craver, Mary Helen Hackney, Jennifer H. Jordan, Bonnie Ky, Lynne I. Wagner, David M. Herrington, Joseph Yeboah, Kerryn W. Reding, Amy C. Ladd, Stephen R. Rapp, Sandra A. Russo, Nathaniel Sean O'Connell, Kathryn E. Weaver, Emily Van Meter Dressler, Yaorong Ge, Susan Anitra Melin, Vinay K. Gudena, Glenn Jay Lesser",
@@ -976,11 +976,11 @@
       "title": "Learning the full impact of migraine through patient voices: A qualitative study",
       "date": "2021-06-03",
       "year": 2021,
-      "citations": 103,
+      "citations": 104,
       "url": "https://doi.org/10.1111/head.14151",
       "type": "article",
       "authors": "Paige M. Estave, Summerlyn Beeghly, R Stuart Anderson, Caitlyn Margol, Mariam Shakir, Geena George, Anissa Berger, Nathaniel Sean O'Connell, Rebecca C. Burch, Niina Mari Haas, Scott W. Powers, Elizabeth K. Seng, Dawn C. Buse, Richard B. Lipton, Rebecca Erwin Wells",
-      "venue": "Headache The Journal of Head and Face Pain"
+      "venue": "Headache: The Journal of Head and Face Pain"
     },
     {
       "id": "https://openalex.org/W3170371651",
@@ -1064,7 +1064,7 @@
       "title": "Effectiveness of Mindfulness Meditation vs Headache Education for Adults With Migraine: A Randomized Clinical Trial",
       "date": "2020-12-14",
       "year": 2020,
-      "citations": 216,
+      "citations": 221,
       "url": "https://doi.org/10.1001/jamainternmed.2020.7090",
       "type": "article",
       "authors": "Rebecca Erwin Wells, Nathaniel Sean O'Connell, Charles R. Pierce, Paige M. Estave, Donald B. Penzien, Elizabeth Loder, Fadel Z. Zeidan, Timothy T. Houle",
@@ -1141,7 +1141,7 @@
       "title": "Patient preferences for direct-to-consumer telemedicine services: a nationwide survey",
       "date": "2017-11-28",
       "year": 2017,
-      "citations": 128,
+      "citations": 129,
       "url": "https://doi.org/10.1186/s12913-017-2744-8",
       "type": "article",
       "authors": "Brandon M. Welch, Jillian Harvey, Nathaniel Sean O'Connell, James T. McElligott",
@@ -1167,7 +1167,7 @@
       "url": "https://doi.org/10.1007/s00262-017-1965-3",
       "type": "article",
       "authors": "Daniel J. Neitzke, Jacob S. Bowers, Kristina Andrijauskaite, Nathaniel Sean O'Connell, Elizabeth S. Garrett-Mayer, John M. Wrangle, Zihai Li, Chrystal Mary Paulos, David J. Cole, Mark P. Rubinstein",
-      "venue": "Cancer Immunology Immunotherapy"
+      "venue": "Cancer Immunology, Immunotherapy"
     },
     {
       "id": "https://openalex.org/W2607073017",
